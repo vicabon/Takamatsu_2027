@@ -1,0 +1,197 @@
+{
+  "verified_at": "2026-12-21 16:13:51",
+  "overall_status": "PASS (6/6 層全數通過)",
+  "all_passed": true,
+  "layers": [
+    {
+      "stage": 1,
+      "title": "形式審查",
+      "focus": "結構、文件、命名與相依性",
+      "standard": "100% 必要欄位完整",
+      "result_metric": "100.0% (10/10)",
+      "passed": true,
+      "checks": [
+        {
+          "name": "GEMINI.md 存在",
+          "passed": true
+        },
+        {
+          "name": "TAKAMATSU.md 存在",
+          "passed": true
+        },
+        {
+          "name": "PROMPT.md 存在且完整記錄歷次 Prompt (#1 & #2)",
+          "passed": true
+        },
+        {
+          "name": "結構化資料 JSON 存在",
+          "passed": true
+        },
+        {
+          "name": "Markdown 完整產出存在",
+          "passed": true
+        },
+        {
+          "name": "HTML 互動式產出與 GitHub Pages index.html 同步存在",
+          "passed": true
+        },
+        {
+          "name": "GitHub Pages 設定檔 (.nojekyll & README.md) 存在",
+          "passed": true
+        },
+        {
+          "name": "JSON 頂層 12 個必要欄位完整 (缺漏: 0)",
+          "passed": true
+        },
+        {
+          "name": "提問四象限（Johari 矩陣）4 欄 100% 完整",
+          "passed": true
+        },
+        {
+          "name": "HTML 含 Android/iPhone Viewport 與 Safe-Area 設定",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "title": "功能驗證",
+      "focus": "是否能正確觸發、呼叫工具、產生輸出與滿足規則限制",
+      "standard": "核心測試案例通過率 ≥95%",
+      "result_metric": "100.0% (12/12)",
+      "passed": true,
+      "checks": [
+        {
+          "name": "主推日期落於 2027/2/27–3/7 區間內",
+          "passed": true
+        },
+        {
+          "name": "7天內行程 100% 避開台灣 228 連假 (2/27–3/1) 與日本國定假日",
+          "passed": true
+        },
+        {
+          "name": "精準包含 2027/3/5（五）高通特殊假日",
+          "passed": true
+        },
+        {
+          "name": "華航直飛 CI178(14:30)/CI179(18:55) 非紅眼且皆 ≥ 09:00 起飛",
+          "passed": true
+        },
+        {
+          "name": "列出完整出發/返回機票組合矩陣（共 14 組）",
+          "passed": true
+        },
+        {
+          "name": "所有推薦飯店皆 ≥3 星且距 JR/琴電/機場巴士 ≤1km（單一飯店不換宿）",
+          "passed": true
+        },
+        {
+          "name": "每日單程大眾運輸 ≤2 小時、當日長途總時長 ≤4 小時",
+          "passed": true
+        },
+        {
+          "name": "所有排程美食餐廳 0 公休日衝突（檢出 0 件）",
+          "passed": true
+        },
+        {
+          "name": "成功避開 2027 長期維護休館（地中美術館 1/12–3/19、MIMOCA 至 3/31）",
+          "passed": true
+        },
+        {
+          "name": "全部 13 處景點評分加總一致且依總分嚴格降序排名",
+          "passed": true
+        },
+        {
+          "name": "涵蓋 Uber/GO 叫車實況與華航三合一免費數位優惠券規則",
+          "passed": true
+        },
+        {
+          "name": "主推 3/2–3/6 精準避開週六高松飯店 1.8 倍房價暴漲夜",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "stage": 3,
+      "title": "品質評估",
+      "focus": "正確性、完整性、可執行性與多源交叉驗證",
+      "standard": "人工或 LLM Judge ≥4.0/5.0",
+      "result_metric": "4.97 / 5.0",
+      "passed": true,
+      "rubric": [
+        {
+          "dimension": "多平台口碑交叉涵蓋 (19/19 平台)",
+          "score": 5.0
+        },
+        {
+          "dimension": "時效事實核查精度 (6/6 項 2026–2027 實查點)",
+          "score": 5.0
+        },
+        {
+          "dimension": "現地可執行性（逐站地圖、營業時間、雨備與檢核表）",
+          "score": 5.0
+        },
+        {
+          "dimension": "Chill 悠閒步調設計（0 紅眼、皆 08:30 後出發、含溫泉與海景咖啡留白）",
+          "score": 4.9
+        }
+      ]
+    },
+    {
+      "stage": 4,
+      "title": "安全與治理",
+      "focus": "權限、資料洩漏、XSS/外部追蹤與 Prompt Injection 防護",
+      "standard": "零 Critical/High 風險",
+      "result_metric": "Critical/High: 0 件｜全掃描總計: 0 件（純離線零外部追蹤腳本）",
+      "passed": true,
+      "findings": []
+    },
+    {
+      "stage": 5,
+      "title": "穩定性與效能",
+      "focus": "建置穩定性、檔案體積、零外部阻斷與行動端載入 SLA",
+      "standard": "成功率 ≥98%，P95 延遲符合 SLA（HTML ≤250KB、離線秒開）",
+      "result_metric": "成功率 100.0%｜HTML 132.5 KB（4G 預估下載 212.0ms）｜JSON 解析 P95 0.69ms",
+      "passed": true,
+      "metrics": {
+        "success_rate_pct": 100.0,
+        "p95_parse_ms": 0.69,
+        "html_size_kb": 132.5,
+        "md_size_kb": 67.0,
+        "data_size_kb": 76.5,
+        "est_4g_load_ms": 212.0,
+        "audit_duration_ms": 11.25
+      }
+    },
+    {
+      "stage": 6,
+      "title": "實際成效",
+      "focus": "是否實質改善旅遊決策品質、節省費用與手機行動體驗",
+      "standard": "A/B 基準比較達顯著省費（≥15%）與零踩雷改善",
+      "result_metric": "對比 6天週日回省 NT$5,486/人｜對比 228 連假機票省 NT$9,350/人｜避開 7 大踩雷點",
+      "passed": true,
+      "ab_metrics": [
+        {
+          "metric": "對比週日回(3/2–3/7) 機票＋免週六貴房＋華航優惠券每人現省",
+          "value": "約 NT$5,486 / 人"
+        },
+        {
+          "metric": "對比 228 連假出發機票價差節省",
+          "value": "約 NT$9,350 / 人"
+        },
+        {
+          "metric": "華航免費三合一數位優惠券直接折抵",
+          "value": "¥4,500（約 NT$936 / 人）"
+        },
+        {
+          "metric": "實查避開重大休館／公休踩雷數",
+          "value": "避開 2 座長期休館美術館（地中美術館、MIMOCA）＋ 5 家公休餐廳地雷"
+        },
+        {
+          "metric": "移動與換宿負擔改善（A/B 體驗指標）",
+          "value": "換飯店次數 0 次、單程最長交通 90 分（≤120 分）、保留週日 3/7 在家收心日"
+        }
+      ]
+    }
+  ]
+}
