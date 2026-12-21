@@ -50,4 +50,59 @@
 
 ---
 
-<!-- 後續若有新 Prompt，請依序新增 Prompt #3 ... -->
+## Prompt #3
+- **時間（Local Time）**：`2026-12-21 18:23:37 +08:00`
+- **來源**：User Follow-up Request
+- **原始 Prompt 原文**：
+```text
+六日遊: 2/28-3/5, 3/1-3/6, 3/2-3/7
+```
+
+---
+
+## Prompt #4
+- **時間（Local Time）**：`2026-12-21 18:25:37 +08:00`
+- **來源**：User Follow-up Request
+- **原始 Prompt 原文**：
+```text
+六日遊: 2/28-3/5, 3/1-3/6, 3/2-3/7
+七日遊: 2/28-3/6, 3/1-3/7
+八日遊: 2/28-3/7
+根據上面的不同日遊排列組合 再配合機票票價, 飯店房價, 景點開放時段與美食營業時間綜合考量比較
+```
+- **執行動作與產出**：
+  1. 補齊 `2/28–3/5`（CI178 14:30 去 / CI279 11:20 午回）於全組合機票與房價矩陣中，涵蓋全部 6 組指定方案。
+  2. 新增 `six_seven_eight_day_comparison` 結構化評分與比較資料集（含機票 25 分、飯店性價比 20 分、景點開放與潮汐/夜景 25 分、美食營業覆蓋與避休 15 分、假期合規與 Chill 節奏 15 分，共 100 分綜合排名）。
+  3. 建立 `2027/2/28 (日) ～ 3/7 (日)` 逐日景點與美食營業／公休熱力對照表（特別標示 3/7 為 3 月第 1 個週日「寄鳥味鳥」等 5 家公休雷區，以及 3/5 週五 CI279 11:20 午回損失整整 1 天行程之影響）。
+  4. 為 6 組方案各自產出 0 公休衝突的專屬逐日路線配置，同步寫入 [takamatsu_2027_itinerary.md](file:///home/hp/workspace/agy/Takamatsu_2027/takamatsu_2027_itinerary.md)、[takamatsu_2027_itinerary.html](file:///home/hp/workspace/agy/Takamatsu_2027/takamatsu_2027_itinerary.html) 與 [index.html](file:///home/hp/workspace/agy/Takamatsu_2027/index.html)，並重跑 AI 六層驗證（依 `GEMINI.md` 規則 E 暫不執行 `git add/commit/push`）。
+
+---
+
+## Prompt #5
+- **時間（Local Time）**：`2026-12-21 18:55:08 +08:00`
+- **來源**：User Follow-up Request
+- **原始 Prompt 原文**：
+```text
+六日遊: 3/2-3/7
+七日遊: 2/28-3/6
+根據上面的不同日遊排列組合 再配合機票票價, 飯店房價, 景點開放時段與美食營業時間綜合考量比較
+```
+
+---
+
+## Prompt #6
+- **時間（Local Time）**：`2026-12-21 19:03:59 +08:00`
+- **來源**：User Follow-up Request
+- **原始 Prompt 原文**：
+```text
+好 請推送到github上
+```
+- **執行動作與產出**：
+  1. 依 `GEMINI.md` 規則 A 記錄 Prompt #5 與 Prompt #6。
+  2. 新增 `final_two_showdown` 終極二選一決選模組（六日遊 `3/2–3/7` vs 七日遊 `2/28–3/6`），完整對決機票價差（NT$4,550/人）、飯店奇蹟打平（多住 1 晚僅多 NT$104/人因避開週六 1.8x 暴漲）、有效遊玩天數（5.0 vs 6.0 天）、3/7 第 1 週日 5 家美食公休、國定假日合規與週日 3/7 收心體力，並附上即時搶票翻轉門檻（若 2/28 與 3/2 機票價差 ≤ NT$2,500 則 `2/28–3/6` 成為神單）。
+  3. 同步更新 [takamatsu_2027_itinerary.md](file:///home/hp/workspace/agy/Takamatsu_2027/takamatsu_2027_itinerary.md)、[takamatsu_2027_itinerary.html](file:///home/hp/workspace/agy/Takamatsu_2027/takamatsu_2027_itinerary.html)、[index.html](file:///home/hp/workspace/agy/Takamatsu_2027/index.html) 並通過 AI 六層驗證（6/6 PASS）。
+  4. 依使用者指令執行 `git add`、`git commit` 與 `git push` 至 `https://github.com/vicabon/Takamatsu_2027.git`（同步推送 `main` 與 `gh-pages` 更新 GitHub Pages 線上網頁）。
+
+---
+
+<!-- 後續若有新 Prompt，請依序新增 Prompt #7 ... -->

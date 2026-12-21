@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-12-21 16:13:51",
+  "verified_at": "2026-12-21 19:05:03",
   "overall_status": "PASS (6/6 層全數通過)",
   "all_passed": true,
   "layers": [
@@ -20,7 +20,7 @@
           "passed": true
         },
         {
-          "name": "PROMPT.md 存在且完整記錄歷次 Prompt (#1 & #2)",
+          "name": "PROMPT.md 存在且完整記錄歷次 Prompt (#1–#6)",
           "passed": true
         },
         {
@@ -58,7 +58,7 @@
       "title": "功能驗證",
       "focus": "是否能正確觸發、呼叫工具、產生輸出與滿足規則限制",
       "standard": "核心測試案例通過率 ≥95%",
-      "result_metric": "100.0% (12/12)",
+      "result_metric": "100.0% (14/14)",
       "passed": true,
       "checks": [
         {
@@ -78,7 +78,7 @@
           "passed": true
         },
         {
-          "name": "列出完整出發/返回機票組合矩陣（共 14 組）",
+          "name": "列出完整出發/返回機票組合矩陣（共 15 組）",
           "passed": true
         },
         {
@@ -107,6 +107,14 @@
         },
         {
           "name": "主推 3/2–3/6 精準避開週六高松飯店 1.8 倍房價暴漲夜",
+          "passed": true
+        },
+        {
+          "name": "6/7/8日遊全部 6 組指定組合齊全、納入票價矩陣且評分嚴格降序 (6/6)",
+          "passed": true
+        },
+        {
+          "name": "終極二選一決選模組（3/2–3/7 六日遊 vs 2/28–3/6 七日遊）完整呈現",
           "passed": true
         }
       ]
@@ -151,16 +159,16 @@
       "title": "穩定性與效能",
       "focus": "建置穩定性、檔案體積、零外部阻斷與行動端載入 SLA",
       "standard": "成功率 ≥98%，P95 延遲符合 SLA（HTML ≤250KB、離線秒開）",
-      "result_metric": "成功率 100.0%｜HTML 132.5 KB（4G 預估下載 212.0ms）｜JSON 解析 P95 0.69ms",
+      "result_metric": "成功率 100.0%｜HTML 163.2 KB（4G 預估下載 261.1ms）｜JSON 解析 P95 0.79ms",
       "passed": true,
       "metrics": {
         "success_rate_pct": 100.0,
-        "p95_parse_ms": 0.69,
-        "html_size_kb": 132.5,
-        "md_size_kb": 67.0,
-        "data_size_kb": 76.5,
-        "est_4g_load_ms": 212.0,
-        "audit_duration_ms": 11.25
+        "p95_parse_ms": 0.79,
+        "html_size_kb": 163.2,
+        "md_size_kb": 88.3,
+        "data_size_kb": 100.2,
+        "est_4g_load_ms": 261.1,
+        "audit_duration_ms": 14.03
       }
     },
     {

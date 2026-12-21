@@ -32,7 +32,7 @@ def check_layer1_format(data):
     required_files = [
         ("GEMINI.md 存在", (BASE_DIR / "GEMINI.md").exists()),
         ("TAKAMATSU.md 存在", (BASE_DIR / "TAKAMATSU.md").exists()),
-        ("PROMPT.md 存在且完整記錄歷次 Prompt (#1 & #2)", PROMPT_PATH.exists() and "2027年2/27-3/7" in prompt_txt and "github.com/vicabon/Takamatsu_2027" in prompt_txt),
+        ("PROMPT.md 存在且完整記錄歷次 Prompt (#1–#6)", PROMPT_PATH.exists() and "2027年2/27-3/7" in prompt_txt and "github.com/vicabon/Takamatsu_2027" in prompt_txt and "六日遊: 2/28-3/5" in prompt_txt and "六日遊: 3/2-3/7" in prompt_txt and "請推送到github上" in prompt_txt),
         ("結構化資料 JSON 存在", DATA_PATH.exists()),
         ("Markdown 完整產出存在", MD_PATH.exists() and MD_PATH.stat().st_size > 5000),
         ("HTML 互動式產出與 GitHub Pages index.html 同步存在", HTML_PATH.exists() and index_path.exists() and HTML_PATH.read_text(encoding="utf-8") == index_path.read_text(encoding="utf-8")),
@@ -159,6 +159,39 @@ def check_layer2_functional(data):
     stay_dates = [d_start + datetime.timedelta(days=i) for i in range((d_end - d_start).days)]
     avoids_sat_hotel = all(d.weekday() != 5 for d in stay_dates)
     checks.append({"name": "主推 3/2–3/6 精準避開週六高松飯店 1.8 倍房價暴漲夜", "passed": avoids_sat_hotel})
+
+    # 13. Validate 6/7/8-day 6-combination deep comparison (exact pairs, scores, descending rank)
+    cmp = data.get("six_seven_eight_day_comparison", {})
+    cmp_list = cmp.get("combinations", [])
+    expected_pairs = {
+        ("2027-02-28", "2027-03-05"),
+        ("2027-03-01", "2027-03-06"),
+        ("2027-03-02", "2027-03-07"),
+        ("2027-02-28", "2027-03-06"),
+        ("2027-03-01", "2027-03-07"),
+        ("2027-02-28", "2027-03-07"),
+    }
+    actual_pairs = {(c["depart"], c["return"]) for c in cmp_list}
+    cmp_scores_ok = all(sum(c["scores"].values()) == c["total_score"] for c in cmp_list)
+    cmp_rank_ok = all(c["rank"] == idx + 1 for idx, c in enumerate(cmp_list)) and all(
+        cmp_list[i]["total_score"] >= cmp_list[i + 1]["total_score"] for i in range(len(cmp_list) - 1)
+    )
+    flight_pairs = {(c["depart"], c["return"]) for c in combos}
+    all_in_matrix = expected_pairs.issubset(flight_pairs)
+    checks.append({
+        "name": f"6/7/8日遊全部 6 組指定組合齊全、納入票價矩陣且評分嚴格降序 ({len(actual_pairs)}/6)",
+        "passed": actual_pairs == expected_pairs and cmp_scores_ok and cmp_rank_ok and all_in_matrix
+    })
+
+    # 14. Validate Final-Two Showdown (3/2-3/7 vs 2/28-3/6)
+    sd = cmp.get("final_two_showdown", {})
+    sd_ok = (
+        sd.get("option_a", {}).get("code") == "6D_0302_0307"
+        and sd.get("option_b", {}).get("code") == "7D_0228_0306"
+        and len(sd.get("rows", [])) >= 6
+        and len(sd.get("decision_guide", [])) >= 3
+    )
+    checks.append({"name": "終極二選一決選模組（3/2–3/7 六日遊 vs 2/28–3/6 七日遊）完整呈現", "passed": sd_ok})
 
     passed_count = sum(1 for c in checks if c["passed"])
     pass_rate = round(passed_count / len(checks) * 100, 1)

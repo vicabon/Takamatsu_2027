@@ -206,6 +206,79 @@ def generate_markdown(data: dict, matrix: list, verification: dict | None) -> st
         )
     lines.append("")
 
+    # Section 4.4: 6/7/8-Day 6-Combination Deep Comparison
+    cmp = data.get("six_seven_eight_day_comparison")
+    if cmp:
+        lines.append("## ⚖️ 四之二、六日遊 / 七日遊 / 八日遊 6 大指定組合深度綜合比較（機票 × 飯店 × 景點開放 × 美食營業）")
+        lines.append("")
+        lines.append(f"> **{cmp['subtitle']}**")
+        lines.append("")
+        lines.append("### 🔑 五大關鍵洞察")
+        for ins in cmp["key_insights"]:
+            lines.append(f"- {ins}")
+        lines.append("")
+
+        lines.append("### 🏆 6 大指定組合總評分排行榜（滿分 100 分：機票25 / 飯店20 / 景點潮汐25 / 美食營業15 / 規則Chill 15）")
+        lines.append("")
+        lines.append("| 綜合排名 | 總分 | 組合（皆僅請3天假） | 有效整日 | 華航班機與票價估 | JR克萊門特旅館<br>(雙人總房價 / 人均機+酒) | Dormy Inn<br>(人均機+酒) | 避228合規 | 週日收心 | 評分細項（機/宿/景/食/假） |")
+        lines.append("|:---:|:---:|---|:---:|---|---|---|:---:|:---:|:---:|")
+        row_by_pair = {(r["depart"], r["return"]): r for r in matrix}
+        for c in cmp["combinations"]:
+            mr = row_by_pair[(c["depart"], c["return"])]
+            hc1 = mr["hotel_costs"]["jr_clement_inn"]
+            hc2 = mr["hotel_costs"]["dormy_inn"]
+            sc = c["scores"]
+            bd = f"{sc['flight']}/{sc['hotel']}/{sc['attractions']}/{sc['food']}/{sc['chill_rule']}"
+            h_ok = "✅ 避228" if mr["avoids_tw_jp_holiday"] else ("✅ 逾7天合規" if c["days"] > 7 else "❌ 踩228")
+            recov = "✅ 有 (3/7)" if c["return"] <= "2027-03-06" else "— (週日返)"
+            sat_tag = f"含{hc1['sat_nights']}週六" if hc1["sat_nights"] else "0週六✅"
+            lines.append(
+                f"| **#{c['rank']}** | **{c['total_score']}** | **{c['label']}** | {c['effective_full_days']:.1f}天 "
+                f"| {mr['out_flt']} / {mr['ret_flt']}<br>中位 **NT${mr['mid_twd']:,}** "
+                f"| ¥{hc1['room_jpy']:,} ({sat_tag})<br>**NT${hc1['pp_total_twd']:,}** "
+                f"| **NT${hc2['pp_total_twd']:,}** | {h_ok} | {recov} | `{bd}` |"
+            )
+        lines.append("")
+
+        lines.append("### 📆 2027/2/28（日）～ 3/7（日）逐日景點休館 × 美食公休 × 潮汐熱力對照表")
+        lines.append("")
+        lines.append("| 日期 | 星期 | 台灣假日/請假 | 鳴門潮汐 | 當日景點休館／班機限制 | 當日美食公休雷區 | 當日黃金亮點 |")
+        lines.append("|---|:---:|:---:|:---:|---|---|---|")
+        for dm in cmp["daily_open_matrix"]:
+            lines.append(f"| `{dm['date']}` | 週{dm['wk']} | {dm['tw_note']} | {dm['tide']} | {dm['closed_spots']} | {dm['closed_food']} | {dm['best_highlights']} |")
+        lines.append("")
+
+        lines.append("### 🗺️ 6 組方案逐一深度剖析與「0 公休衝突」專屬逐日路線配置")
+        lines.append("")
+        for c in cmp["combinations"]:
+            lines.append(f"#### #{c['rank']}｜{c['label']}（總分 {c['total_score']}/100）— {c['badge']}")
+            lines.append(f"- **✈️ 機票分析**：{c['flight_summary']}")
+            lines.append(f"- **🏨 飯店分析**：{c['hotel_summary']}")
+            lines.append(f"- **🗾 景點與潮汐**：{c['attraction_audit']}")
+            lines.append(f"- **🍜 美食營業**：{c['food_audit']}")
+            lines.append(f"- **⚖️ 規則與 Chill**：{c['holiday_chill_audit']}")
+            lines.append("- **專屬零衝突排程藍圖**：")
+            for bp in c["route_blueprint"]:
+                lines.append(f"  - {bp}")
+            lines.append("")
+
+        sd = cmp.get("final_two_showdown")
+        if sd:
+            lines.append(f"## {sd['title']}")
+            lines.append("")
+            lines.append(f"> {sd['subtitle']}")
+            lines.append("")
+            lines.append(f"| 評比維度 | 🏆 {sd['option_a']['label']}（總分 93） | 🥉 {sd['option_b']['label']}（總分 83） | 勝負與關鍵差距 |")
+            lines.append("|---|---|---|---|")
+            for sr in sd["rows"]:
+                w_lbl = "🏆 3/2–3/7 勝" if sr["winner"] == "A" else ("🥉 2/28–3/6 勝" if sr["winner"] == "B" else "⚖️ 各有優勢")
+                lines.append(f"| **{sr['dimension']}** | {sr['opt_a']} | {sr['opt_b']} | **{w_lbl}**：{sr['diff_note']} |")
+            lines.append("")
+            lines.append("### 🎯 最終拍板決策公式")
+            for dg in sd["decision_guide"]:
+                lines.append(f"- {dg}")
+            lines.append("")
+
     # Section 5: World Heritage & Attraction Ranking
     lines.append("## 🗺️ 五、世界遺產查核 ＆ 東四國 13 大景點評分總排行")
     lines.append("")
@@ -680,7 +753,7 @@ tr.row-warn {{ opacity: 0.72; }}
 
   const TABS = [
     {{ id: "overview", ico: "🧭", label: "總覽四象限" }},
-    {{ id: "pricing", ico: "✈️", label: "機酒全組合" }},
+    {{ id: "pricing", ico: "⚖️", label: "6/7/8日PK" }},
     {{ id: "itinerary", ico: "🗓️", label: "每日行程" }},
     {{ id: "explore", ico: "🍜", label: "景點＆美食" }},
     {{ id: "verify", ico: "🛡️", label: "券・AI驗證" }}
@@ -688,6 +761,7 @@ tr.row-warn {{ opacity: 0.72; }}
 
   let activeTab = "overview";
   let matrixFilter = "all";
+  let cmpGroupFilter = "all";
   let selectedHotelId = D.meta.recommended_plan.recommended_hotel_id;
   let activeDay = 1;
   let foodFilter = "all";
@@ -850,7 +924,120 @@ tr.row-warn {{ opacity: 0.72; }}
       </div>
     `).join("");
 
+    const cmp = D.six_seven_eight_day_comparison;
+    const matrixMap = Object.fromEntries(MATRIX.map((r) => [r.depart + "_" + r.return, r]));
+    const cmpFiltered = cmp ? cmp.combinations.filter((c) => cmpGroupFilter === "all" || c.group === cmpGroupFilter) : [];
+
+    const cmpCardsHtml = cmpFiltered.map((c) => {{
+      const mr = matrixMap[c.depart + "_" + c.return];
+      const hc = mr ? mr.hotel_costs[selHotel.id] : null;
+      const sc = c.scores;
+      const badgeCls = c.rank === 1 ? "pill-emerald" : (c.rank <= 3 ? "pill-primary" : (c.rank === 6 ? "pill-rose" : "pill-amber"));
+      const holidayPill = mr && mr.avoids_tw_jp_holiday
+        ? '<span class="pill pill-emerald">✅ 避228合規</span>'
+        : (c.days > 7 ? '<span class="pill pill-primary">✅ 逾7天合規</span>' : '<span class="pill pill-rose">❌ 踩228連假</span>');
+      return `<div class="card" style="margin-bottom:12px;${{c.rank===1?"border:2px solid var(--emerald)":""}}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">
+          <div>
+            <span class="pill ${{badgeCls}}">Rank #${{c.rank}} · ${{c.total_score}} / 100 分</span>
+            ${{holidayPill}}
+            <span class="pill pill-accent">有效整日 ${{c.effective_full_days}} 天</span>
+            <h4 style="margin:6px 0 2px;font-size:1.05rem">${{esc(c.label)}}</h4>
+            <div style="font-size:0.8rem;color:var(--primary);font-weight:700">${{esc(c.badge)}}</div>
+          </div>
+          ${{hc ? `<div style="text-align:right">
+            <div style="font-size:0.74rem;color:var(--muted)">${{esc(selHotel.name_zh)}} 人均機＋酒</div>
+            <div style="font-size:1.15rem;font-weight:800;color:var(--primary)">NT$${{fmt(hc.pp_total_twd)}}</div>
+            <div style="font-size:0.74rem;color:var(--muted)">雙人房 ¥${{fmt(hc.room_jpy)}} (${{hc.sat_nights ? "⚠️含" + hc.sat_nights + "週六" : "✅0週六"}})</div>
+          </div>` : ""}}
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:${{c.total_score}}%"></div></div>
+        <div style="font-size:0.77rem;color:var(--muted);margin:6px 0 8px">
+          機票 ${{sc.flight}}/25 · 飯店 ${{sc.hotel}}/20 · 景點潮汐 ${{sc.attractions}}/25 · 美食營業 ${{sc.food}}/15 · 規則Chill ${{sc.chill_rule}}/15
+        </div>
+        <div style="font-size:0.84rem;display:grid;gap:4px">
+          <div><strong>✈️ 機票：</strong>${{esc(c.flight_summary)}}</div>
+          <div><strong>🏨 飯店：</strong>${{esc(c.hotel_summary)}}</div>
+          <div><strong>🗾 景點/潮汐：</strong>${{esc(c.attraction_audit)}}</div>
+          <div><strong>🍜 美食營業：</strong>${{esc(c.food_audit)}}</div>
+          <div><strong>⚖️ 假期/Chill：</strong>${{esc(c.holiday_chill_audit)}}</div>
+        </div>
+        <details style="margin-top:10px;background:var(--surface-alt);padding:10px 12px;border-radius:10px">
+          <summary style="cursor:pointer;font-weight:700;font-size:0.86rem;color:var(--primary)">🗺️ 展開此組合專屬「0 公休衝突」逐日行程配置（${{c.route_blueprint.length}} 天）</summary>
+          <ul style="margin:8px 0 0;padding-left:18px;font-size:0.83rem">
+            ${{c.route_blueprint.map((b) => `<li style="margin-bottom:4px">${{esc(b)}}</li>`).join("")}}
+          </ul>
+        </details>
+      </div>`;
+    }}).join("");
+
+    const dailyHeatRows = cmp ? cmp.daily_open_matrix.map((dm) => `<tr>
+      <td><strong>${{esc(dm.date.slice(5))}} (週${{esc(dm.wk)}})</strong><br><span style="font-size:0.75rem;color:var(--muted)">${{esc(dm.tw_note)}}</span></td>
+      <td>${{esc(dm.tide)}}</td>
+      <td style="font-size:0.8rem">${{esc(dm.closed_spots)}}</td>
+      <td style="font-size:0.8rem">${{esc(dm.closed_food)}}</td>
+      <td style="font-size:0.8rem">${{esc(dm.best_highlights)}}</td>
+    </tr>`).join("") : "";
+
+    const sd = cmp && cmp.final_two_showdown ? cmp.final_two_showdown : null;
+    const sdHtml = sd ? `<div class="card" style="border:2px solid var(--primary);background:var(--surface)">
+      <h3 class="section-title">${{esc(sd.title)}}</h3>
+      <p style="font-size:0.85rem;color:var(--muted);margin-top:0">${{esc(sd.subtitle)}}</p>
+      <div class="table-wrap" style="margin-bottom:12px">
+        <table>
+          <thead><tr><th>評比維度</th><th>🏆 ${{esc(sd.option_a.short)}} (93分)</th><th>🥉 ${{esc(sd.option_b.short)}} (83分)</th><th>勝負關鍵</th></tr></thead>
+          <tbody>
+            ${{sd.rows.map((sr) => {{
+              const wPill = sr.winner === "A" ? '<span class="pill pill-emerald">🏆 3/2–3/7 勝</span>'
+                : (sr.winner === "B" ? '<span class="pill pill-primary">🥉 2/28–3/6 勝</span>' : '<span class="pill pill-amber">⚖️ 關鍵拉鋸</span>');
+              return `<tr>
+                <td><strong>${{esc(sr.dimension)}}</strong></td>
+                <td style="font-size:0.83rem">${{esc(sr.opt_a)}}</td>
+                <td style="font-size:0.83rem">${{esc(sr.opt_b)}}</td>
+                <td style="font-size:0.82rem">${{wPill}}<div style="margin-top:4px">${{esc(sr.diff_note)}}</div></td>
+              </tr>`;
+            }}).join("")}}
+          </tbody>
+        </table>
+      </div>
+      <div class="notice-box" style="margin-bottom:0">
+        <strong>🎯 終極拍板決策公式：</strong>
+        <ul style="margin:6px 0 0;padding-left:18px;font-size:0.84rem">
+          ${{sd.decision_guide.map((g) => `<li style="margin-bottom:4px">${{esc(g)}}</li>`).join("")}}
+        </ul>
+      </div>
+    </div>` : "";
+
     document.getElementById("panel-pricing").innerHTML = `
+      ${{sdHtml}}
+      ${{cmp ? `<div class="card" style="border-top:4px solid var(--accent)">
+        <h3 class="section-title">⚖️ ${{esc(cmp.title)}}</h3>
+        <p style="font-size:0.85rem;color:var(--muted);margin-top:0">${{esc(cmp.subtitle)}}</p>
+        <div class="notice-box">
+          <strong>🔑 五大關鍵洞察（皆僅請 3 天假：3/2–3/4）：</strong>
+          <ul style="margin:6px 0 0;padding-left:18px;font-size:0.84rem">
+            ${{cmp.key_insights.map((k) => `<li style="margin-bottom:4px">${{esc(k)}}</li>`).join("")}}
+          </ul>
+        </div>
+        <div class="filter-row" style="margin-top:12px">
+          <button type="button" class="chip ${{cmpGroupFilter==="all"?"active":""}}" data-cg="all">全部 6 組 PK</button>
+          <button type="button" class="chip ${{cmpGroupFilter==="六日遊"?"active":""}}" data-cg="六日遊">六日遊 (3組)</button>
+          <button type="button" class="chip ${{cmpGroupFilter==="七日遊"?"active":""}}" data-cg="七日遊">七日遊 (2組)</button>
+          <button type="button" class="chip ${{cmpGroupFilter==="八日遊"?"active":""}}" data-cg="八日遊">八日遊 (1組)</button>
+          <select id="hotelSelectCmp" class="styled-select" aria-label="切換比較飯店">
+            ${{hotels.slice(0,4).map((h) => `<option value="${{h.id}}" ${{h.id===selectedHotelId?"selected":""}}>切換飯店：${{esc(h.name_zh)}}</option>`).join("")}}
+          </select>
+        </div>
+        ${{cmpCardsHtml}}
+        <h4 style="margin:14px 0 8px;font-size:0.96rem">📆 2/28（日）～ 3/7（日）每日景點休館 × 美食公休 × 潮汐對照表</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>日期</th><th>潮汐</th><th>當日景點休館／限制</th><th>當日美食公休雷區</th><th>當日最佳亮點</th></tr></thead>
+            <tbody>${{dailyHeatRows}}</tbody>
+          </table>
+        </div>
+      </div>` : ""}}
+
       <div class="card">
         <h3 class="section-title">✈️ 華航 TPE⇄TAK 冬季班表（至 2027/3/27）＆ 即時比價</h3>
         <p style="font-size:0.85rem;color:var(--muted);margin-top:0">${{esc(D.flights.pricing_methodology)}}</p>
@@ -924,9 +1111,12 @@ tr.row-warn {{ opacity: 0.72; }}
     `;
 
     document.querySelectorAll("[data-mf]").forEach((b) => b.addEventListener("click", () => {{ matrixFilter = b.dataset.mf; renderPricing(); }}));
+    document.querySelectorAll("[data-cg]").forEach((b) => b.addEventListener("click", () => {{ cmpGroupFilter = b.dataset.cg; renderPricing(); }}));
     document.querySelectorAll("[data-pax]").forEach((b) => b.addEventListener("click", () => {{ pax = Number(b.dataset.pax); renderPricing(); }}));
     const selEl = document.getElementById("hotelSelectTop");
     if (selEl) selEl.addEventListener("change", (e) => {{ selectedHotelId = e.target.value; renderPricing(); }});
+    const selCmp = document.getElementById("hotelSelectCmp");
+    if (selCmp) selCmp.addEventListener("change", (e) => {{ selectedHotelId = e.target.value; renderPricing(); }});
   }}
 
   function renderItinerary() {{
