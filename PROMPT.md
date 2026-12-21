@@ -105,4 +105,34 @@
 
 ---
 
-<!-- 後續若有新 Prompt，請依序新增 Prompt #7 ... -->
+## Prompt #7
+- **時間（Local Time）**：`2026-12-21 19:21:16 +08:00`
+- **來源**：User Follow-up Request（提供 Skyscanner 即時實查浮動票價）
+- **原始 Prompt 原文**：
+```text
+六日遊: 2/28-3/5 = ~19629, 3/1-3/6 = ~15090, 3/2-3/7 = ~12453
+七日遊: 2/28-3/6 = ~14637, 3/1-3/7 = ~12955
+八日遊: 2/28-3/7 = ~12503
+機票票價為浮動價格 上面票價為剛剛skyscanner搜尋到的 加入評比考量
+```
+- **執行動作與產出**：
+  1. 依 `GEMINI.md` 規則 A 記錄 Prompt #7，並將 6 組 Skyscanner 即時實查票價（2026/12/21 19:21，註明浮動價格）寫入 `data/takamatsu_2027_data.json` 與全組合機酒矩陣。
+  2. 以即時票價重算 4 大飯店雙人房均攤總價與「每日有效遊玩成本（NT$/有效天）」，並重排 6 組 100 分綜合評比（黑馬翻盤：八日遊 `2/28–3/7` 因機票僅 NT$12,503 衝上 #1 95 分、六日遊 `3/2–3/7` NT$12,453 居 #2 94 分、七日遊 `2/28–3/6` NT$14,637 觸發神單門檻衝上 #3 91 分、`2/28–3/5` 因高達 NT$19,629 墊底 58 分）。
+  3. 同步更新 [takamatsu_2027_itinerary.md](file:///home/hp/workspace/agy/Takamatsu_2027/takamatsu_2027_itinerary.md)、[takamatsu_2027_itinerary.html](file:///home/hp/workspace/agy/Takamatsu_2027/takamatsu_2027_itinerary.html)、[index.html](file:///home/hp/workspace/agy/Takamatsu_2027/index.html) 與 [README.md](file:///home/hp/workspace/agy/Takamatsu_2027/README.md)，並執行 AI 六層驗證（依 `GEMINI.md` 規則 E 暫不 `git add/commit/push`，等候使用者指令）。
+
+---
+
+## Prompt #8
+- **時間（Local Time）**：`2026-12-21 19:28:18 +08:00`
+- **來源**：User Follow-up Request
+- **原始 Prompt 原文**：
+```text
+好 請推送到github上
+```
+- **執行動作與產出**：
+  1. 依 `GEMINI.md` 規則 A 記錄 Prompt #8，並重跑 `build_itinerary.py` 與 `verify_plan.py` 確認 AI 六層驗證 6/6 PASS。
+  2. 將納入 Skyscanner 即時實查票價（`2/28–3/7` NT$12,503 逆襲奪冠等 6 組實價大洗牌評比）之全部更新檔 `git add` / `git commit` / `git push` 至 `https://github.com/vicabon/Takamatsu_2027.git`（同步更新 `main` 與 `gh-pages` 分支），並實測驗證 GitHub Pages（`https://vicabon.github.io/Takamatsu_2027/`）生效。
+
+---
+
+<!-- 後續若有新 Prompt，請依序新增 Prompt #9 ... -->

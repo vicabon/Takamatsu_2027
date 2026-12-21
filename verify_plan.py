@@ -32,7 +32,7 @@ def check_layer1_format(data):
     required_files = [
         ("GEMINI.md 存在", (BASE_DIR / "GEMINI.md").exists()),
         ("TAKAMATSU.md 存在", (BASE_DIR / "TAKAMATSU.md").exists()),
-        ("PROMPT.md 存在且完整記錄歷次 Prompt (#1–#6)", PROMPT_PATH.exists() and "2027年2/27-3/7" in prompt_txt and "github.com/vicabon/Takamatsu_2027" in prompt_txt and "六日遊: 2/28-3/5" in prompt_txt and "六日遊: 3/2-3/7" in prompt_txt and "請推送到github上" in prompt_txt),
+        ("PROMPT.md 存在且完整記錄歷次 Prompt (#1–#7)", PROMPT_PATH.exists() and "2027年2/27-3/7" in prompt_txt and "github.com/vicabon/Takamatsu_2027" in prompt_txt and "六日遊: 2/28-3/5" in prompt_txt and "六日遊: 3/2-3/7" in prompt_txt and "請推送到github上" in prompt_txt and "19629" in prompt_txt and "12503" in prompt_txt),
         ("結構化資料 JSON 存在", DATA_PATH.exists()),
         ("Markdown 完整產出存在", MD_PATH.exists() and MD_PATH.stat().st_size > 5000),
         ("HTML 互動式產出與 GitHub Pages index.html 同步存在", HTML_PATH.exists() and index_path.exists() and HTML_PATH.read_text(encoding="utf-8") == index_path.read_text(encoding="utf-8")),
@@ -183,15 +183,28 @@ def check_layer2_functional(data):
         "passed": actual_pairs == expected_pairs and cmp_scores_ok and cmp_rank_ok and all_in_matrix
     })
 
-    # 14. Validate Final-Two Showdown (3/2-3/7 vs 2/28-3/6)
+    # 14. Validate Final Showdown + Live Skyscanner Fares integration (all 6 live fares accurate)
     sd = cmp.get("final_two_showdown", {})
     sd_ok = (
         sd.get("option_a", {}).get("code") == "6D_0302_0307"
         and sd.get("option_b", {}).get("code") == "7D_0228_0306"
+        and sd.get("option_c", {}).get("code") == "8D_0228_0307"
         and len(sd.get("rows", [])) >= 6
         and len(sd.get("decision_guide", [])) >= 3
     )
-    checks.append({"name": "終極二選一決選模組（3/2–3/7 六日遊 vs 2/28–3/6 七日遊）完整呈現", "passed": sd_ok})
+    checks.append({"name": "終極決選 PK（3/2–3/7 六日 vs 2/28–3/6 七日 vs 2/28–3/7 八日黑馬）完整呈現", "passed": sd_ok})
+
+    expected_live_fares = {
+        ("2027-02-28", "2027-03-05"): 19629,
+        ("2027-03-01", "2027-03-06"): 15090,
+        ("2027-03-02", "2027-03-07"): 12453,
+        ("2027-02-28", "2027-03-06"): 14637,
+        ("2027-03-01", "2027-03-07"): 12955,
+        ("2027-02-28", "2027-03-07"): 12503,
+    }
+    combo_fare_map = {(c["depart"], c["return"]): c["mid_twd"] for c in combos}
+    live_ok = all(combo_fare_map.get(k) == v for k, v in expected_live_fares.items())
+    checks.append({"name": "6 組 Skyscanner 即時實查浮動票價（NT$12,453–19,629）100% 精確寫入並參與評比", "passed": live_ok})
 
     passed_count = sum(1 for c in checks if c["passed"])
     pass_rate = round(passed_count / len(checks) * 100, 1)

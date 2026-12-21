@@ -154,23 +154,23 @@
       {"name": "Skyscanner（台北－高松 2027/3/2–3/6 直飛比價）", "url": "https://www.skyscanner.com.tw/transport/flights/tpet/tak/270302/270306/?adultsv2=1&cabinclass=economy&preferdirects=true"},
       {"name": "中華航空官網（台北－高松彈性日期月曆）", "url": "https://www.china-airlines.com/tw/zh"}
     ],
-    "pricing_methodology": "依據 2026–2027 冬季班表 Skyscanner / Google Flights / 華航官網歷史與當季票價模型（淡季週間含稅 NT$10,000–12,500、週末回程 NT$12,500–14,800、228 國定連假尖峰 NT$16,500–21,500）推估所有出發/返回組合，實際成交價請點選上方即時查詢連結鎖定早鳥艙等。",
+    "pricing_methodology": "6 組核心六/七/八日遊票價採用 2026/12/21 19:21 Skyscanner 即時實查華航直飛浮動票價（2/28–3/5 ~NT$19,629、3/1–3/6 ~NT$15,090、3/2–3/7 ~NT$12,453、2/28–3/6 ~NT$14,637、3/1–3/7 ~NT$12,955、2/28–3/7 ~NT$12,503）；其餘參考組合依冬季班表市場區間推估。機票為浮動定價，實際下單請以即時搜尋頁為準。",
     "combinations": [
-      {"depart": "2027-03-03", "depart_wk": "三", "return": "2027-03-06", "return_wk": "六", "days": 4, "nights": 3, "out_flt": "CI178 (14:30)", "ret_flt": "CI179 (18:55)", "min_twd": 10000, "max_twd": 12000, "mid_twd": 11000, "avoids_tw_jp_holiday": true, "after_9am": true, "uses_qcom_35": true, "pto_days": 2, "tag": "最低票價・4天精簡", "recommended_tier": "C"},
-      {"depart": "2027-03-02", "depart_wk": "二", "return": "2027-03-06", "return_wk": "六", "days": 5, "nights": 4, "out_flt": "CI178 (14:30)", "ret_flt": "CI179 (18:55)", "min_twd": 10200, "max_twd": 12400, "mid_twd": 11300, "avoids_tw_jp_holiday": true, "after_9am": true, "uses_qcom_35": true, "pto_days": 3, "tag": "🏆 最佳推薦（最便宜5天＋免週六貴房）", "recommended_tier": "A"},
-      {"depart": "2027-03-02", "depart_wk": "二", "return": "2027-03-05", "return_wk": "五", "days": 4, "nights": 3, "out_flt": "CI178 (14:30)", "ret_flt": "CI279 (11:20)", "min_twd": 10400, "max_twd": 12600, "mid_twd": 11500, "avoids_tw_jp_holiday": true, "after_9am": true, "uses_qcom_35": true, "pto_days": 3, "tag": "週五午回較倉促", "recommended_tier": "D"},
-      {"depart": "2027-03-04", "depart_wk": "四", "return": "2027-03-07", "return_wk": "日", "days": 4, "nights": 3, "out_flt": "CI178 (14:30)", "ret_flt": "CI179 (18:55)", "min_twd": 11800, "max_twd": 14200, "mid_twd": 13000, "avoids_tw_jp_holiday": true, "after_9am": true, "uses_qcom_35": true, "pto_days": 1, "tag": "只請1天假・含週日高票價與週六貴房", "recommended_tier": "D"},
-      {"depart": "2027-03-03", "depart_wk": "三", "return": "2027-03-07", "return_wk": "日", "days": 5, "nights": 4, "out_flt": "CI178 (14:30)", "ret_flt": "CI179 (18:55)", "min_twd": 11900, "max_twd": 14400, "mid_twd": 13150, "avoids_tw_jp_holiday": true, "after_9am": true, "uses_qcom_35": true, "pto_days": 2, "tag": "請2天假5天・週日返台貴約NT$1,850", "recommended_tier": "B2"},
-      {"depart": "2027-03-02", "depart_wk": "二", "return": "2027-03-07", "return_wk": "日", "days": 6, "nights": 5, "out_flt": "CI178 (14:30)", "ret_flt": "CI179 (18:55)", "min_twd": 12000, "max_twd": 14500, "mid_twd": 13250, "avoids_tw_jp_holiday": true, "after_9am": true, "uses_qcom_35": true, "pto_days": 3, "tag": "🌿 延伸備案 B（6天慢旅・含週六貴房）", "recommended_tier": "B"},
-      {"depart": "2027-03-05", "depart_wk": "五", "return": "2027-03-07", "return_wk": "日", "days": 3, "nights": 2, "out_flt": "CI278 (07:00⚠️)", "ret_flt": "CI179 (18:55)", "min_twd": 13200, "max_twd": 15800, "mid_twd": 14500, "avoids_tw_jp_holiday": true, "after_9am": false, "uses_qcom_35": true, "pto_days": 0, "tag": "⚠️ 07:00早班不符規則・天數太短不Chill", "recommended_tier": "X"},
+      {"depart": "2027-03-03", "depart_wk": "三", "return": "2027-03-06", "return_wk": "六", "days": 4, "nights": 3, "out_flt": "CI178 (14:30)", "ret_flt": "CI179 (18:55)", "min_twd": 10000, "max_twd": 12000, "mid_twd": 11000, "avoids_tw_jp_holiday": true, "after_9am": true, "uses_qcom_35": true, "pto_days": 2, "tag": "4天精簡（估價）", "recommended_tier": "C"},
+      {"depart": "2027-03-02", "depart_wk": "二", "return": "2027-03-06", "return_wk": "六", "days": 5, "nights": 4, "out_flt": "CI178 (14:30)", "ret_flt": "CI179 (18:55)", "min_twd": 10200, "max_twd": 12400, "mid_twd": 11300, "avoids_tw_jp_holiday": true, "after_9am": true, "uses_qcom_35": true, "pto_days": 3, "tag": "🏆 5天黃金推薦（避228＋免週六貴房・估價）", "recommended_tier": "A"},
+      {"depart": "2027-03-02", "depart_wk": "二", "return": "2027-03-05", "return_wk": "五", "days": 4, "nights": 3, "out_flt": "CI178 (14:30)", "ret_flt": "CI279 (11:20)", "min_twd": 10400, "max_twd": 12600, "mid_twd": 11500, "avoids_tw_jp_holiday": true, "after_9am": true, "uses_qcom_35": true, "pto_days": 3, "tag": "週五午回較倉促（估價）", "recommended_tier": "D"},
+      {"depart": "2027-03-04", "depart_wk": "四", "return": "2027-03-07", "return_wk": "日", "days": 4, "nights": 3, "out_flt": "CI178 (14:30)", "ret_flt": "CI179 (18:55)", "min_twd": 11800, "max_twd": 14200, "mid_twd": 13000, "avoids_tw_jp_holiday": true, "after_9am": true, "uses_qcom_35": true, "pto_days": 1, "tag": "只請1天假・含週六貴房（估價）", "recommended_tier": "D"},
+      {"depart": "2027-03-03", "depart_wk": "三", "return": "2027-03-07", "return_wk": "日", "days": 5, "nights": 4, "out_flt": "CI178 (14:30)", "ret_flt": "CI179 (18:55)", "min_twd": 11900, "max_twd": 14400, "mid_twd": 13150, "avoids_tw_jp_holiday": true, "after_9am": true, "uses_qcom_35": true, "pto_days": 2, "tag": "請2天假5天（估價）", "recommended_tier": "B2"},
+      {"depart": "2027-03-02", "depart_wk": "二", "return": "2027-03-07", "return_wk": "日", "days": 6, "nights": 5, "out_flt": "CI178 (14:30)", "ret_flt": "CI179 (18:55)", "min_twd": 12453, "max_twd": 12453, "mid_twd": 12453, "live_skyscanner": true, "avoids_tw_jp_holiday": true, "after_9am": true, "uses_qcom_35": true, "pto_days": 3, "tag": "🥈 6/7/8日榜 #2｜⚡Skyscanner實查最便宜機票＋總價最低＋唯一避228", "recommended_tier": "B"},
+      {"depart": "2027-03-05", "depart_wk": "五", "return": "2027-03-07", "return_wk": "日", "days": 3, "nights": 2, "out_flt": "CI278 (07:00⚠️)", "ret_flt": "CI179 (18:55)", "min_twd": 13200, "max_twd": 15800, "mid_twd": 14500, "avoids_tw_jp_holiday": true, "after_9am": false, "uses_qcom_35": true, "pto_days": 0, "tag": "⚠️ 07:00早班不符規則・天數太短", "recommended_tier": "X"},
       {"depart": "2027-03-01", "depart_wk": "一", "return": "2027-03-05", "return_wk": "五", "days": 5, "nights": 4, "out_flt": "CI178 (14:30)", "ret_flt": "CI279 (11:20)", "min_twd": 13800, "max_twd": 16600, "mid_twd": 15200, "avoids_tw_jp_holiday": false, "after_9am": true, "uses_qcom_35": true, "pto_days": 3, "tag": "❌ 踩228補假(3/1)且週五午回", "recommended_tier": "X"},
-      {"depart": "2027-03-01", "depart_wk": "一", "return": "2027-03-06", "return_wk": "六", "days": 6, "nights": 5, "out_flt": "CI178 (14:30)", "ret_flt": "CI179 (18:55)", "min_twd": 14200, "max_twd": 17000, "mid_twd": 15600, "avoids_tw_jp_holiday": false, "after_9am": true, "uses_qcom_35": true, "pto_days": 3, "tag": "❌ 踩228補假(3/1)・票價偏高", "recommended_tier": "X"},
-      {"depart": "2027-03-01", "depart_wk": "一", "return": "2027-03-07", "return_wk": "日", "days": 7, "nights": 6, "out_flt": "CI178 (14:30)", "ret_flt": "CI179 (18:55)", "min_twd": 15200, "max_twd": 18200, "mid_twd": 16700, "avoids_tw_jp_holiday": false, "after_9am": true, "uses_qcom_35": true, "pto_days": 3, "tag": "❌ 踩228補假(3/1)＋週日高價回", "recommended_tier": "X"},
-      {"depart": "2027-02-28", "depart_wk": "日", "return": "2027-03-05", "return_wk": "五", "days": 6, "nights": 5, "out_flt": "CI178 (14:30)", "ret_flt": "CI279 (11:20⚠️午回)", "min_twd": 15200, "max_twd": 18200, "mid_twd": 16700, "avoids_tw_jp_holiday": false, "after_9am": true, "uses_qcom_35": true, "pto_days": 3, "tag": "❌ 六日遊墊底：踩228貴去程＋週五11:20午回少玩1天", "recommended_tier": "X"},
-      {"depart": "2027-02-28", "depart_wk": "日", "return": "2027-03-06", "return_wk": "六", "days": 7, "nights": 6, "out_flt": "CI178 (14:30)", "ret_flt": "CI179 (18:55)", "min_twd": 16200, "max_twd": 19400, "mid_twd": 17800, "avoids_tw_jp_holiday": false, "after_9am": true, "uses_qcom_35": true, "pto_days": 3, "tag": "🥉 七日遊首選（0週六貴房＋週日收心，惟踩228）", "recommended_tier": "B3"},
-      {"depart": "2027-02-28", "depart_wk": "日", "return": "2027-03-07", "return_wk": "日", "days": 8, "nights": 7, "out_flt": "CI178 (14:30)", "ret_flt": "CI179 (18:55)", "min_twd": 17000, "max_twd": 20500, "mid_twd": 18750, "avoids_tw_jp_holiday": false, "after_9am": true, "uses_qcom_35": true, "pto_days": 3, "tag": "8天長假參考（逾7天不受國定避開限制，但票價高）", "recommended_tier": "REF"},
-      {"depart": "2027-02-27", "depart_wk": "六", "return": "2027-03-06", "return_wk": "六", "days": 8, "nights": 7, "out_flt": "CI178 (14:30)", "ret_flt": "CI179 (18:55)", "min_twd": 17800, "max_twd": 21200, "mid_twd": 19500, "avoids_tw_jp_holiday": false, "after_9am": true, "uses_qcom_35": true, "pto_days": 3, "tag": "8天228首日出發・去程最貴", "recommended_tier": "REF"},
-      {"depart": "2027-02-27", "depart_wk": "六", "return": "2027-03-07", "return_wk": "日", "days": 9, "nights": 8, "out_flt": "CI178 (14:30)", "ret_flt": "CI179 (18:55)", "min_twd": 18800, "max_twd": 22500, "mid_twd": 20650, "avoids_tw_jp_holiday": false, "after_9am": true, "uses_qcom_35": true, "pto_days": 3, "tag": "9天全區間（含2晚週六高價房＋最貴機票）", "recommended_tier": "REF"}
+      {"depart": "2027-03-01", "depart_wk": "一", "return": "2027-03-06", "return_wk": "六", "days": 6, "nights": 5, "out_flt": "CI178 (14:30)", "ret_flt": "CI179 (18:55)", "min_twd": 15090, "max_twd": 15090, "mid_twd": 15090, "live_skyscanner": true, "avoids_tw_jp_holiday": false, "after_9am": true, "uses_qcom_35": true, "pto_days": 3, "tag": "6/7/8日榜 #5｜⚡Skyscanner實查反比 2/28–3/6 貴 NT$453", "recommended_tier": "X"},
+      {"depart": "2027-03-01", "depart_wk": "一", "return": "2027-03-07", "return_wk": "日", "days": 7, "nights": 6, "out_flt": "CI178 (14:30)", "ret_flt": "CI179 (18:55)", "min_twd": 12955, "max_twd": 12955, "mid_twd": 12955, "live_skyscanner": true, "avoids_tw_jp_holiday": false, "after_9am": true, "uses_qcom_35": true, "pto_days": 3, "tag": "6/7/8日榜 #4｜⚡Skyscanner實查超甜票價（惟含週六貴房＋無週日收心）", "recommended_tier": "B2"},
+      {"depart": "2027-02-28", "depart_wk": "日", "return": "2027-03-05", "return_wk": "五", "days": 6, "nights": 5, "out_flt": "CI178 (14:30)", "ret_flt": "CI279 (11:20⚠️午回)", "min_twd": 19629, "max_twd": 19629, "mid_twd": 19629, "live_skyscanner": true, "avoids_tw_jp_holiday": false, "after_9am": true, "uses_qcom_35": true, "pto_days": 3, "tag": "❌ 6/7/8日榜墊底 #6｜⚡Skyscanner最貴 NT$19,629 還少玩1天！", "recommended_tier": "X"},
+      {"depart": "2027-02-28", "depart_wk": "日", "return": "2027-03-06", "return_wk": "六", "days": 7, "nights": 6, "out_flt": "CI178 (14:30)", "ret_flt": "CI179 (18:55)", "min_twd": 14637, "max_twd": 14637, "mid_twd": 14637, "live_skyscanner": true, "avoids_tw_jp_holiday": false, "after_9am": true, "uses_qcom_35": true, "pto_days": 3, "tag": "🥉 6/7/8日榜 #3｜⚡Skyscanner觸發神單門檻！0週六貴房＋週日3/7在家收心", "recommended_tier": "B3"},
+      {"depart": "2027-02-28", "depart_wk": "日", "return": "2027-03-07", "return_wk": "日", "days": 8, "nights": 7, "out_flt": "CI178 (14:30)", "ret_flt": "CI179 (18:55)", "min_twd": 12503, "max_twd": 12503, "mid_twd": 12503, "live_skyscanner": true, "avoids_tw_jp_holiday": false, "after_9am": true, "uses_qcom_35": true, "pto_days": 3, "tag": "👑 6/7/8日榜新冠軍 #1｜⚡Skyscanner僅 NT$12,503（只貴最低 NT$50）＋逾7天合規！", "recommended_tier": "A"},
+      {"depart": "2027-02-27", "depart_wk": "六", "return": "2027-03-06", "return_wk": "六", "days": 8, "nights": 7, "out_flt": "CI178 (14:30)", "ret_flt": "CI179 (18:55)", "min_twd": 17800, "max_twd": 21200, "mid_twd": 19500, "avoids_tw_jp_holiday": false, "after_9am": true, "uses_qcom_35": true, "pto_days": 3, "tag": "8天228首日出發（估價）", "recommended_tier": "REF"},
+      {"depart": "2027-02-27", "depart_wk": "六", "return": "2027-03-07", "return_wk": "日", "days": 9, "nights": 8, "out_flt": "CI178 (14:30)", "ret_flt": "CI179 (18:55)", "min_twd": 18800, "max_twd": 22500, "mid_twd": 20650, "avoids_tw_jp_holiday": false, "after_9am": true, "uses_qcom_35": true, "pto_days": 3, "tag": "9天全區間含2晚週六（估價）", "recommended_tier": "REF"}
     ]
   },
   "hotels": {
@@ -918,21 +918,22 @@
     {"id": "chk_pack", "cat": "穿搭裝備", "text": "準備防風羽絨外套、發熱衣、圍巾、折疊傘、好走防滑鞋（金刀比羅宮 785 階用）與行動電源"}
   ],
   "six_seven_eight_day_comparison": {
-    "title": "六日遊 / 七日遊 / 八日遊 6 大指定組合深度綜合比較",
-    "subtitle": "全面對決：華航機票 × 單一飯店房價（含週六 1.8x 暴漲）× 景點休館與大潮/夜景 × 美食公休日（含 3/7 第1週日地雷）× Chill 節奏",
+    "title": "⚡ Skyscanner 即時票價實測：六日 / 七日 / 八日遊 6 大組合大洗牌評比",
+    "subtitle": "納入 2026/12/21 19:21 Skyscanner 實查華航直飛浮動票價 × 單一飯店房價（含週六 1.8x 暴漲）× 景點休館與大潮/夜景 × 美食公休 × 每日有效成本",
+    "price_snapshot_note": "⚡ 票價基準：2026/12/21 19:21 Skyscanner 實查浮動票價（2/28–3/5 ~NT$19,629｜3/1–3/6 ~NT$15,090｜3/2–3/7 ~NT$12,453｜2/28–3/6 ~NT$14,637｜3/1–3/7 ~NT$12,955｜2/28–3/7 ~NT$12,503），實際訂票仍隨艙等浮動。",
     "scoring_rubric": [
-      {"key": "flight", "label": "華航機票票價與回程時段", "max": 25},
-      {"key": "hotel", "label": "單一飯店總房價與機酒性價比", "max": 20},
+      {"key": "flight", "label": "Skyscanner 實查華航機票與回程時段", "max": 25},
+      {"key": "hotel", "label": "單一飯店總房價與每日有效CP值", "max": 20},
       {"key": "attractions", "label": "景點開放、鳴門大潮與屋島夜景契合度", "max": 25},
       {"key": "food", "label": "美食營業時間覆蓋度與避休彈性", "max": 15},
       {"key": "chill_rule", "label": "請假效益、國定假日合規與收心節奏", "max": 15}
     ],
     "key_insights": [
-      "【共同點】這 6 組無論 6 天、7 天或 8 天，需要請的公司特休假全都一模一樣——僅需請 3 天（3/2 二、3/3 三、3/4 四），皆完整吃到 3/5（五）高通特殊假日！",
-      "【六日遊最大翻轉】3/2–3/7 雖多付 1 晚週六貴房（人均多 NT$1,248），但週二出發機票大省 NT$2,350–3,450，機＋酒總價反而是 6 組全場最便宜（人均 NT$21,518），且是唯一 7 天內 100% 避開台灣 228 連假的合規組合！",
-      "【六日遊最大陷阱】2/28–3/5 雖然 5 晚全平日房費最低，但 2/28 連假去程機票貴，加上週五僅飛 CI279（11:20 起飛），一早 08:40 就要搭車去機場，有效遊玩僅 4.0 天（少玩整整 1 天），還全數錯過週五六大潮、屋島夜間開放與うどん棒晚場！",
-      "【七日遊隱藏贏家】2/28–3/6 竟比 3/1–3/7 總價更便宜 NT$148（因 2/28–3/6 住滿 6 晚卻 0 晚週六暴漲房！），而且還能留週日 3/7 在家躺平收心，完勝 3/1–3/7！",
-      "【3/7 週日美食超級雷區】2027/3/7 不只是星期日，還正好是「3 月第 1 個星期日」！高松 5 大名店（上原屋本店、麺処綿谷、鶴丸、ぴかでり屋、寄鳥味鳥）同時公休，若選 3/7 回程組合，週日三餐務必改排「うどんバカ一代、うどん棒、一鶴、天勝本店、umie」。"
+      "【👑 歷史級大黑馬翻盤】八日遊 2/28–3/7 Skyscanner 實查竟然只要 NT$12,503（只比六日遊 3/2–3/7 貴 50 元台幣!!）且逾 7 天完全不受國定假日避開限制！7 晚機＋酒人均僅 NT$23,475，每日有效成本 NT$3,354 創全場神級 CP 值，直接殺上 #1（95分）！",
+      "【🥈 總價最省＋避 228 唯一合規】六日遊 3/2–3/7 機票 NT$12,453 全場最便宜，人均機＋酒僅 NT$20,721（全場總花費最低！比八日遊省 NT$2,754 且少花 2 天餐飲），以 94 分緊咬冠軍（僅差 1 分）！",
+      "【🥉 七日遊神單條件正式觸發】七日遊 2/28–3/6 實查票價僅 NT$14,637（與 3/2–3/7 價差僅 NT$2,184，低於 NT$2,500 翻轉門檻！），加上 6 晚「0 晚週六貴房」房費僅多 NT$104，人均機酒 NT$23,009 就能多玩整整 1 天＋美食 0 週日雷區＋完整保留週日 3/7 在家收心，狂升 #3（91分）！",
+      "【⚡ 3/1–3/7 與 3/1–3/6 驚人倒掛】3/1–3/7（NT$12,955）機票超甜衝上 #4（88分，人均 NT$22,575），但只比八日遊省 NT$900 卻少玩 1 天；反觀 3/1–3/6 機票 NT$15,090 竟然比早一天出發、多玩一天的 2/28–3/6（NT$14,637）還貴 NT$453！",
+      "【❌ 2/28–3/5 徹底淪為超級大地雷】Skyscanner 飆到全場最貴 NT$19,629（比八日遊貴 NT$7,126!!），人均機酒 NT$26,389 全場最高，卻搭週五 11:20 午回 CI279 只剩 4.0 天有效行程，日均成本高達 NT$6,597/天（接近八日遊的 2 倍），千萬避開！"
     ],
     "daily_open_matrix": [
       {"date": "2027-02-28", "wk": "日", "tw_note": "228國定假", "tide": "小潮", "closed_spots": "無（直島地中/丸龜MIMOCA全期休）", "closed_food": "上原屋、綿谷、鶴丸、ぴかでり屋", "best_highlights": "17:55 抵高松晚餐吃天勝本店／一鶴／蘭丸"},
@@ -947,6 +948,37 @@
     "combinations": [
       {
         "rank": 1,
+        "group": "八日遊",
+        "code": "8D_0228_0307",
+        "label": "八日遊｜2/28 (日) ～ 3/7 (日)",
+        "depart": "2027-02-28",
+        "return": "2027-03-07",
+        "days": 8,
+        "nights": 7,
+        "effective_full_days": 7.0,
+        "pto_days": 3,
+        "live_fare_twd": 12503,
+        "badge": "👑 黑馬逆襲總冠軍・Skyscanner NT$12,503（只貴最低NT$50！）× 日均成本最神 × 逾7天合規",
+        "flight_summary": "⚡ Skyscanner 實查 NT$12,503（CI178 14:30 去 / CI179 18:55 回）｜竟比 7 天 2/28–3/6 便宜 NT$2,134、比 6 天 2/28–3/5 便宜 NT$7,126！",
+        "hotel_summary": "7晚（5平日＋1週五＋1週六）｜JR 旅館人均機＋酒僅 NT$23,475，每日有效遊玩成本 NT$3,354 全場最低神 CP 值！",
+        "attraction_audit": "25/25 滿分！7.0 個完整白天，連德島市（阿波舞＋眉山＋いのたに）、3/6–3/7 大潮 Peak 鳴門、屋島夜景、丸龜城、小豆島、金刀比羅、佛生山、栗林一次全收，還能留半天發呆！",
+        "food_audit": "15/15 滿分！跨滿一週 7 天，全部 15 家名店 100% 輕鬆錯開公休（3/7 第1週日吃バカ一代＋うどん棒/天勝/umie）。",
+        "holiday_chill_audit": "同樣僅請 3 天特休，且逾 7 天完全不受「7天內避國定假日」限制（100% 合規！）；唯一小缺憾為週日 21:05 抵台隔天上班。",
+        "scores": {"flight": 24, "hotel": 18, "attractions": 25, "food": 15, "chill_rule": 13},
+        "total_score": 95,
+        "route_blueprint": [
+          "D1 2/28(日)：17:55 抵高松 → 領華航免費數位券 → 晚餐「天勝本店」(無休)／「一鶴」",
+          "D2 3/1(一)：高松市區漫遊「栗林公園免費賞梅＋上原屋」→「玉藻公園＋北濱umie」",
+          "D3 3/2(二)：JR 特急渦潮號 70 分直達「德島市：阿波舞會館＋眉山纜車＋中華そばいのたに(週二開！)」",
+          "D4 3/3(三)：琴電「金刀比羅宮＋神椿」→「佛生山溫泉」→ 晚餐「一鶴」＋宵夜「鶴丸」",
+          "D5 3/4(四)：華航免費渡輪「小豆島天使之路＋HISHIO(週四全日開)＋橄欖公園」→ 晚餐「ぴかでり屋」",
+          "D6 3/5(五・高通假)：上午「丸龜城」＋「綿谷」→ 下午「屋島四國村＋わら家＋やしまーる夜景(至21:00)」→ 晚餐「うどん棒」",
+          "D7 3/6(六・大潮D1)：高德高速巴士「大塚國際美術館＋鳴門大潮漩渦」→ 晚餐「寄鳥味鳥」(週六開！)",
+          "D8 3/7(日・避5家週日休)：睡到自然醒「うどんバカ一代」→ 商店街最後採買＋咖啡放空 → 18:55 CI179 返台"
+        ]
+      },
+      {
+        "rank": 2,
         "group": "六日遊",
         "code": "6D_0302_0307",
         "label": "六日遊｜3/2 (二) ～ 3/7 (日)",
@@ -956,14 +988,15 @@
         "nights": 5,
         "effective_full_days": 5.0,
         "pto_days": 3,
-        "badge": "🏆 6組總冠軍・機酒全場最省 × 唯一避228合規",
-        "flight_summary": "CI178 (14:30) 去 / CI179 (18:55) 回｜估 NT$12,000–14,500（中位 NT$13,250，6組最低！）",
-        "hotel_summary": "5晚（3平日＋1週五＋1週六）｜雖含 3/6 週六貴房，但機＋酒總價人均 NT$21,518 仍是全場最省！",
-        "attraction_audit": "完美避開 3/1 週一大塚休館；爽享 3/5 中潮、3/6 大潮 D1＋屋島夜景至 21:00、3/7 栗林賞梅；有效整日 5.0 天極度 Chill。",
+        "live_fare_twd": 12453,
+        "badge": "🥈 總預算最低王・Skyscanner NT$12,453 全場最便宜 × 唯一 7 天內避 228 合規",
+        "flight_summary": "⚡ Skyscanner 實查 NT$12,453（CI178 14:30 去 / CI179 18:55 回）｜6 組絕對最低機票！",
+        "hotel_summary": "5晚（3平日＋1週五＋1週六）｜JR 旅館人均機＋酒僅 NT$20,721（全場總花費最低！比八日遊再省 NT$2,754＋2天餐飲費）。",
+        "attraction_audit": "完美避開 3/1 週一大塚休館；爽享 3/5 中潮、3/6 大潮 D1＋屋島夜景至 21:00、3/7 栗林賞梅；有效 5.0 整天不趕車。",
         "food_audit": "週三～週六把上原屋、綿谷、一鶴、鶴丸、HISHIO全日場、ぴかでり屋、うどん棒晚場全吃遍！僅週日(3/7)避開 5 家公休店改吃バカ一代＋うどん棒/umie。",
-        "holiday_chill_audit": "唯一 7 天內 100% 避開台灣 228 連假！唯一小缺憾為週日 21:05 抵台隔天週一直接上班。",
-        "scores": {"flight": 24, "hotel": 18, "attractions": 24, "food": 14, "chill_rule": 13},
-        "total_score": 93,
+        "holiday_chill_audit": "唯一 7 天內 100% 避開台灣 228 連假！且保留 2/27–3/1 完整 228 連假在台灣先休息，唯一小缺憾為週日晚抵台隔天上班。",
+        "scores": {"flight": 25, "hotel": 19, "attractions": 23, "food": 14, "chill_rule": 13},
+        "total_score": 94,
         "route_blueprint": [
           "D1 3/2(二)：17:55 抵高松 → 領華航免費數位券 → 晚餐「天勝本店」(無休)／「蘭丸」→ 大浴場",
           "D2 3/3(三)：琴電一條龍「金刀比羅宮＋神椿咖啡」→「佛生山溫泉」(週三開) → 晚餐「一鶴」＋宵夜「鶴丸」",
@@ -971,34 +1004,6 @@
           "D4 3/5(五・高通假)：高德直達巴士「大塚國際美術館＋鳴門中潮強流漩渦」→ 晚餐「うどん棒」(週五限定晚場)",
           "D5 3/6(六・大潮D1)：早「麺処綿谷／上原屋(週六全開)」→「丸龜城現存天守」→ 下午「屋島四國村＋わら家＋やしまーる夜景(至21:00)」→ 晚餐「寄鳥味鳥」",
           "D6 3/7(日・避5家週日休)：早「うどんバカ一代」→「栗林公園免費賞梅＋掬月亭」→「玉藻公園＋北濱umie」→ 18:55 CI179 返台"
-        ]
-      },
-      {
-        "rank": 2,
-        "group": "六日遊",
-        "code": "6D_0301_0306",
-        "label": "六日遊｜3/1 (一) ～ 3/6 (六)",
-        "depart": "2027-03-01",
-        "return": "2027-03-06",
-        "days": 6,
-        "nights": 5,
-        "effective_full_days": 5.0,
-        "pto_days": 3,
-        "badge": "🥈 亞軍・週日回家睡飽收心 × 美食滿分 0 週日雷 × 免週六貴房",
-        "flight_summary": "CI178 (14:30) 去 / CI179 (18:55) 回｜估 NT$14,200–17,000（中位 NT$15,600，踩 3/1 補假）",
-        "hotel_summary": "5晚（4平日＋1週五，✅ 0晚週六暴漲房！）｜JR Clement Inn 人均機＋酒 NT$22,620（僅比冠軍多 NT$1,102！）",
-        "attraction_audit": "3/1 週一 17:55 才落地完美閃過週一休館！週二走小豆島避開週二休館（佛生山/屋島），週五中潮＋屋島夜景，週六大潮 D1 玩到 16:00！",
-        "food_audit": "15/15 滿分！涵蓋週一晚～週六傍晚，100% 避開週日 5 家名店公休雷區，每一家夢幻名店都能輕鬆排入。",
-        "holiday_chill_audit": "週六 21:05 回台，週日 3/7 完整在家洗衣服補眠超 Chill！唯 6 天遊踩 3/1 台灣補假不符「7天內避國定假」條文。",
-        "scores": {"flight": 19, "hotel": 19, "attractions": 24, "food": 15, "chill_rule": 12},
-        "total_score": 89,
-        "route_blueprint": [
-          "D1 3/1(一)：17:55 抵高松（避開週一白天休館）→ 晚餐「骨付鳥一鶴」(週一開)／「天勝本店」",
-          "D2 3/2(二・避週二休)：華航免費渡輪「小豆島天使之路＋HISHIO(週二11-14開)＋橄欖公園」→ 晚餐「ぴかでり屋」",
-          "D3 3/3(三)：琴電「金刀比羅宮＋神椿」→「佛生山溫泉」(週三開) → 晚餐「蘭丸」＋宵夜「鶴丸」",
-          "D4 3/4(四)：上午「丸龜城」＋「麺処綿谷」→ 下午「屋島四國村＋やしまーる」(週四開) → 晚餐「寄鳥味鳥」(週四開)",
-          "D5 3/5(五・高通假)：高德高速巴士「大塚國際美術館＋鳴門中潮強流漩渦」→ 晚餐「うどん棒」(週五晚場)",
-          "D6 3/6(六・大潮D1)：早「うどんバカ一代」→「栗林公園免費賞梅＋上原屋(週六開！)」→「玉藻公園＋北濱umie」→ 18:55 CI179 返台（週日在家爽休！）"
         ]
       },
       {
@@ -1012,14 +1017,15 @@
         "nights": 6,
         "effective_full_days": 6.0,
         "pto_days": 3,
-        "badge": "🥉 七日遊首選・住6晚竟 0 週六貴房 × 比 3/1–3/7 還便宜＋週日收心",
-        "flight_summary": "CI178 (14:30) 去 / CI179 (18:55) 回｜估 NT$16,200–19,400（中位 NT$17,800，踩 228 去程貴）",
-        "hotel_summary": "6晚（5平日＋1週五，✅ 0晚週六暴漲房！）｜人均機＋酒 NT$26,172，竟然比晚一天飛的 3/1–3/7 還便宜 NT$148！",
-        "attraction_audit": "6.0 個完整白天超從容！週一(3/1)排栗林＋屋島避開大塚休館；週二(3/2)排小豆島避開佛生山休館；週五(3/5)排鳴門中潮＋大塚；週六(3/6)大潮收官。",
-        "food_audit": "15/15 滿分！週日晚抵高松吃天勝／一鶴，週一～週六 6 天白天完全避開週日公休，15 家名店全制霸無壓力。",
-        "holiday_chill_audit": "同請 3 天假多玩 1 整天＋保留週日 3/7 在家收心，體力最悠閒！缺點為踩 228 連假去程機票高出 NT$4,550。",
-        "scores": {"flight": 15, "hotel": 17, "attractions": 24, "food": 15, "chill_rule": 12},
-        "total_score": 83,
+        "live_fare_twd": 14637,
+        "badge": "🥉 體力最 Chill 週日收心王・Skyscanner NT$14,637 觸發神單門檻 × 0 週六貴房 × 美食滿分",
+        "flight_summary": "⚡ Skyscanner 實查 NT$14,637（CI178 14:30 去 / CI179 18:55 回）｜與 3/2–3/7 僅差 NT$2,184（低於 NT$2,500 神單翻轉線！）",
+        "hotel_summary": "6晚（5平日＋1週五，✅ 0晚週六暴漲房！）｜人均機＋酒 NT$23,009（比八日遊還便宜 NT$466，房費只比 5 晚版多 NT$104！日均 NT$3,835）。",
+        "attraction_audit": "6.0 個完整白天超從容！週一排栗林＋屋島避大塚休館、週二排小豆島避佛生山休館、週五鳴門中潮＋大塚、週六大潮 D1 收官。",
+        "food_audit": "15/15 滿分！週日晚抵高松吃天勝／一鶴，週一～週六 6 天白天 100% 零週日公休雷區，15 家名店輕鬆全制霸。",
+        "holiday_chill_audit": "「不想週日晚下飛機隔天直接上班」的首選！同請 3 天假玩滿 6 整天＋完整保留週日 3/7 在家睡飽洗衣服收心；惟 7 天內踩 228 連假。",
+        "scores": {"flight": 21, "hotel": 19, "attractions": 24, "food": 15, "chill_rule": 12},
+        "total_score": 91,
         "route_blueprint": [
           "D1 2/28(日)：17:55 抵高松 → 晚餐「天勝本店」或「骨付鳥一鶴」(週日開至23:00)",
           "D2 3/1(一・避大塚週一休)：上午「栗林公園免費賞梅＋上原屋」→ 下午「屋島四國村＋わら家＋やしまーる」",
@@ -1032,36 +1038,6 @@
       },
       {
         "rank": 4,
-        "group": "八日遊",
-        "code": "8D_0228_0307",
-        "label": "八日遊｜2/28 (日) ～ 3/7 (日)",
-        "depart": "2027-02-28",
-        "return": "2027-03-07",
-        "days": 8,
-        "nights": 7,
-        "effective_full_days": 7.0,
-        "pto_days": 3,
-        "badge": "🌟 深度全制霸首選・逾7天合法合規 × 7個完整白天＋3/7大潮Peak",
-        "flight_summary": "CI178 (14:30) 去 / CI179 (18:55) 回｜估 NT$17,000–20,500（中位 NT$18,750，去回雙尖峰最高）",
-        "hotel_summary": "7晚（5平日＋1週五＋1週六）｜JR Clement Inn 人均機＋酒 NT$29,722（總價最高，比冠軍多 NT$8,204）",
-        "attraction_audit": "25/25 滿分！7.0 個完整白天，連德島市（阿波舞會館＋眉山纜車＋德島拉麵いのたに）、3/6–3/7 大潮 Peak 鳴門、屋島夜間開放、丸龜城、小豆島、金刀比羅、佛生山、栗林一次全收，還能留半天純發呆！",
-        "food_audit": "15/15 滿分！跨滿一週 7 天，任何公休日都能輕鬆錯開（3/7 第1週日吃バカ一代＋うどん棒/天勝/umie）。",
-        "holiday_chill_audit": "超過 7 天不受「7天內避開國定假日」限制（規則 100% 合規！），且同樣只需請 3 天假；唯預算最高且週日晚返台無緩衝日。",
-        "scores": {"flight": 13, "hotel": 13, "attractions": 25, "food": 15, "chill_rule": 14},
-        "total_score": 80,
-        "route_blueprint": [
-          "D1 2/28(日)：17:55 抵高松 → 晚餐「天勝本店」(無休)／「一鶴」",
-          "D2 3/1(一)：高松市區漫遊「栗林公園免費賞梅＋上原屋」→「玉藻公園＋北濱umie」",
-          "D3 3/2(二)：JR 特急渦潮號 70 分直達「德島市：阿波舞會館＋眉山纜車＋中華そばいのたに(週二開！)」",
-          "D4 3/3(三)：琴電「金刀比羅宮＋神椿」→「佛生山溫泉」→ 晚餐「一鶴」＋宵夜「鶴丸」",
-          "D5 3/4(四)：華航免費渡輪「小豆島天使之路＋HISHIO(週四全日開)＋橄欖公園」→ 晚餐「ぴかでり屋」",
-          "D6 3/5(五・高通假)：上午「丸龜城」＋「綿谷」→ 下午「屋島四國村＋わら家＋やしまーる夜景(至21:00)」→ 晚餐「うどん棒」",
-          "D7 3/6(六・大潮D1)：高德高速巴士「大塚國際美術館＋鳴門大潮漩渦」→ 晚餐「寄鳥味鳥」(週六開！)",
-          "D8 3/7(日・避5家週日休)：睡到自然醒「うどんバカ一代」→ 商店街最後採買＋咖啡放空 → 18:55 CI179 返台"
-        ]
-      },
-      {
-        "rank": 5,
         "group": "七日遊",
         "code": "7D_0301_0307",
         "label": "七日遊｜3/1 (一) ～ 3/7 (日)",
@@ -1071,14 +1047,15 @@
         "nights": 6,
         "effective_full_days": 6.0,
         "pto_days": 3,
-        "badge": "⚠️ 七日遊次選・總價反比 2/28–3/6 貴又少了週日在家休息",
-        "flight_summary": "CI178 (14:30) 去 / CI179 (18:55) 回｜估 NT$15,200–18,200（中位 NT$16,700，補假去＋週日回）",
-        "hotel_summary": "6晚（4平日＋1週五＋1週六）｜因踩 3/6 週六貴房，人均機＋酒 NT$26,320，反比 2/28–3/6 貴 NT$148！",
+        "live_fare_twd": 12955,
+        "badge": "⚡ Skyscanner 甜價上升至 #4・NT$12,955 超划算（惟只比八日遊省 NT$900 卻少玩 1 天）",
+        "flight_summary": "⚡ Skyscanner 實查 NT$12,955（CI178 14:30 去 / CI179 18:55 回）｜全場第 3 便宜機票！",
+        "hotel_summary": "6晚（4平日＋1週五＋1週六）｜JR 旅館人均機＋酒 NT$22,575（比 2/28–3/6 便宜 NT$434；住 Dormy Inn 幾乎打平 NT$25,539 vs NT$25,557；住 4★ JR 大飯店反而比 2/28–3/6 貴 NT$86！）。",
         "attraction_audit": "6.0 個完整白天，完美閃過 3/1 週一白天休館，完整享 3/5–3/7 中大潮與屋島夜景。",
         "food_audit": "週二～週六全覆蓋，但最後一天 3/7（第1週日）須避開 5 家公休餐廳。",
-        "holiday_chill_audit": "在七日遊對決中明顯遜於 2/28–3/6（同請 3 天假、同樣玩 6 個整天、卻多付週六貴房又少週日居家休息日）。",
-        "scores": {"flight": 17, "hotel": 14, "attractions": 24, "food": 14, "chill_rule": 10},
-        "total_score": 79,
+        "holiday_chill_audit": "尷尬夾心定位：同樣週日 3/7 晚返台沒收心日，多花 NT$900 就能直接升級 8 天全制霸（2/28–3/7 還 100% 合規），想週日休息又不如選 2/28–3/6！",
+        "scores": {"flight": 23, "hotel": 17, "attractions": 24, "food": 14, "chill_rule": 10},
+        "total_score": 88,
         "route_blueprint": [
           "D1 3/1(一)：17:55 抵高松 → 晚餐「一鶴」或「天勝本店」",
           "D2 3/2(二)：華航免費渡輪「小豆島天使之路＋HISHIO＋橄欖公園」→ 晚餐「ぴかでり屋」",
@@ -1087,6 +1064,35 @@
           "D5 3/5(五・高通假)：JR 特急往「德島市：阿波舞＋眉山＋いのたに」→ 返高松晚餐「うどん棒」(晚場)",
           "D6 3/6(六・大潮D1)：高德高速巴士「大塚國際美術館(館內睡蓮池午餐)＋鳴門大潮漩渦」→ 返高松晚餐「天勝本店」",
           "D7 3/7(日・避5家週日休)：早「うどんバカ一代」→「栗林公園免費賞梅＋掬月亭」→「玉藻公園＋北濱umie」→ 18:55 CI179 返台"
+        ]
+      },
+      {
+        "rank": 5,
+        "group": "六日遊",
+        "code": "6D_0301_0306",
+        "label": "六日遊｜3/1 (一) ～ 3/6 (六)",
+        "depart": "2027-03-01",
+        "return": "2027-03-06",
+        "days": 6,
+        "nights": 5,
+        "effective_full_days": 5.0,
+        "pto_days": 3,
+        "live_fare_twd": 15090,
+        "badge": "⚠️ 價格倒掛滑落 #5・Skyscanner NT$15,090 反比七日遊 2/28–3/6 貴 NT$453",
+        "flight_summary": "⚡ Skyscanner 實查 NT$15,090（CI178 14:30 去 / CI179 18:55 回）｜竟比多玩一天的 2/28–3/6 還貴 NT$453！",
+        "hotel_summary": "5晚（4平日＋1週五，✅ 0週六貴房）｜JR 旅館人均機＋酒 NT$22,110（只比七日遊 2/28–3/6 省 NT$899 卻少玩整整 1 天，日均 NT$4,422 偏高）。",
+        "attraction_audit": "3/1 週一 17:55 落地閃過週一休館，涵蓋週五中潮＋屋島夜景＋週六大潮 D1，有效 5.0 天。",
+        "food_audit": "15/15 滿分！涵蓋週一晚～週六傍晚，100% 避開週日 5 家名店公休雷區。",
+        "holiday_chill_audit": "保有週日 3/7 在家收心，但從票價性價比來看已被「2/28–3/6 七日遊」全面壓制，除非 2/28 當天無法出國。",
+        "scores": {"flight": 17, "hotel": 17, "attractions": 23, "food": 15, "chill_rule": 12},
+        "total_score": 84,
+        "route_blueprint": [
+          "D1 3/1(一)：17:55 抵高松（避開週一白天休館）→ 晚餐「骨付鳥一鶴」(週一開)／「天勝本店」",
+          "D2 3/2(二・避週二休)：華航免費渡輪「小豆島天使之路＋HISHIO(週二11-14開)＋橄欖公園」→ 晚餐「ぴかでり屋」",
+          "D3 3/3(三)：琴電「金刀比羅宮＋神椿」→「佛生山溫泉」(週三開) → 晚餐「蘭丸」＋宵夜「鶴丸」",
+          "D4 3/4(四)：上午「丸龜城」＋「麺処綿谷」→ 下午「屋島四國村＋やしまーる」(週四開) → 晚餐「寄鳥味鳥」(週四開)",
+          "D5 3/5(五・高通假)：高德高速巴士「大塚國際美術館＋鳴門中潮強流漩渦」→ 晚餐「うどん棒」(週五晚場)",
+          "D6 3/6(六・大潮D1)：早「うどんバカ一代」→「栗林公園免費賞梅＋上原屋(週六開！)」→「玉藻公園＋北濱umie」→ 18:55 CI179 返台"
         ]
       },
       {
@@ -1100,14 +1106,15 @@
         "nights": 5,
         "effective_full_days": 4.0,
         "pto_days": 3,
-        "badge": "❌ 6組墊底不推・CI279 11:20 午回少玩1整天＋全錯過大潮與夜景",
-        "flight_summary": "CI178 (14:30) 去 / ⚠️ CI279 (11:20 午回)｜估 NT$15,200–18,200（中位 NT$16,700，踩 228 去程貴）",
-        "hotel_summary": "5晚全平日（✅ 0週五、0週六，純房費 ¥65,000 全場最低），但加機票人均 NT$23,460 仍貴過 3/2–3/7 與 3/1–3/6！",
-        "attraction_audit": "最大硬傷：週五 11:20 搭機＝08:40 退房趕車，有效整日僅 4.0 天！且撞週一/週二休館潮，並完全錯過 3/5 下午–3/7 中大潮與屋島夜間開放。",
-        "food_audit": "錯過「うどん棒」週五～日晚間場（且週二/三公休，僅剩週一/四午間可吃！），週五連最後午餐都吃不到。",
-        "holiday_chill_audit": "踩 2/28–3/1 連假且週五一早趕飛機不 Chill；唯一優點是週六＋週日兩整天在家休息。",
-        "scores": {"flight": 14, "hotel": 17, "attractions": 14, "food": 11, "chill_rule": 11},
-        "total_score": 67,
+        "live_fare_twd": 19629,
+        "badge": "❌ 絕對避雷墊底 #6・Skyscanner 飆至 NT$19,629 全場最貴＋CI279 午回少玩1天！",
+        "flight_summary": "⚡ Skyscanner 實查高達 NT$19,629（CI178 14:30 去 / ⚠️ CI279 11:20 午回）｜比同天出發的八日遊貴整整 NT$7,126！",
+        "hotel_summary": "5晚全平日房費雖最低（¥65,000），但加上天價機票後人均機＋酒飆至 NT$26,389（全場最貴!!），日均有效成本 NT$6,597/天 幾乎是八日遊的 2 倍！",
+        "attraction_audit": "週五 11:20 搭機＝08:30 退房趕車，有效整日僅 4.0 天！撞週一/二休館且完全錯過 3/5 下午–3/7 中大潮與屋島夜間開放。",
+        "food_audit": "錯過「うどん棒」週五～日晚場，週五連最後午餐都吃不到。",
+        "holiday_chill_audit": "踩 228 連假、花最多錢、玩最少天、週五早上還趕飛機，任何角度皆不建議選擇。",
+        "scores": {"flight": 8, "hotel": 14, "attractions": 14, "food": 11, "chill_rule": 11},
+        "total_score": 58,
         "route_blueprint": [
           "D1 2/28(日)：17:55 抵高松 → 晚餐「天勝本店」／「一鶴」",
           "D2 3/1(一・避大塚週一休)：上午「栗林公園免費賞梅＋上原屋」→ 下午「玉藻公園＋北濱umie」→ 晚餐「ぴかでり屋」",
@@ -1119,58 +1126,65 @@
       }
     ],
     "final_two_showdown": {
-      "title": "🥊 終極二選一決選 PK：六日遊 3/2–3/7 vs 七日遊 2/28–3/6",
-      "subtitle": "兩組皆僅請 3 天特休（3/2–3/4）、同享 3/5 高通特殊假、同搭華航 CI178(14:30)／CI179(18:55) 直飛＋免費三合一數位券",
-      "option_a": {"code": "6D_0302_0307", "label": "六日遊｜3/2 (二) ～ 3/7 (日)", "short": "3/2–3/7 六日遊"},
-      "option_b": {"code": "7D_0228_0306", "label": "七日遊｜2/28 (日) ～ 3/6 (六)", "short": "2/28–3/6 七日遊"},
+      "title": "🥊 Skyscanner 實價版終極決選 PK：六日遊 3/2–3/7 vs 七日遊 2/28–3/6（加碼黑馬：八日遊 2/28–3/7）",
+      "subtitle": "全部皆僅請 3 天特休（3/2–3/4）、同享 3/5 高通特殊假、同搭華航 CI178(14:30)／CI179(18:55) 直飛＋免費三合一數位券",
+      "option_a": {"code": "6D_0302_0307", "label": "六日遊｜3/2 (二) ～ 3/7 (日)", "short": "3/2–3/7 六日遊 (94分)"},
+      "option_b": {"code": "7D_0228_0306", "label": "七日遊｜2/28 (日) ～ 3/6 (六)", "short": "2/28–3/6 七日遊 (91分)"},
+      "option_c": {"code": "8D_0228_0307", "label": "八日遊｜2/28 (日) ～ 3/7 (日)", "short": "👑 2/28–3/7 八日遊 (95分)"},
       "rows": [
         {
-          "dimension": "✈️ 華航直飛機票",
-          "opt_a": "中位 NT$13,250（NT$12,000–14,500）｜週二淡季去＋週日回",
-          "opt_b": "中位 NT$17,800（NT$16,200–19,400）｜228 連假去＋週六回",
+          "dimension": "⚡ Skyscanner 實查機票 (浮動)",
+          "opt_a": "NT$12,453（全場最便宜！）",
+          "opt_b": "NT$14,637（與 A 僅差 NT$2,184，觸發神單線！）",
+          "opt_c": "NT$12,503（只比 A 貴 50 元！竟比 B 便宜 NT$2,134！）",
           "winner": "A",
-          "diff_note": "3/2–3/7 每人直接現省約 NT$4,550（兩人省 NT$9,100）"
+          "diff_note": "A 與 C 幾乎同價（差 50 元），B 也比預估低了 NT$3,163！"
         },
         {
-          "dimension": "🏨 單一飯店總房價（JR旅館 / Dormy Inn）",
-          "opt_a": "5晚含1週六(3/6)｜JR ¥79,500（人均 NT$8,268）／Dormy ¥104,000（人均 NT$10,816）",
-          "opt_b": "6晚 0週六暴漲房 ✅｜JR ¥80,500（人均 NT$8,372）／Dormy ¥105,000（人均 NT$10,920）",
+          "dimension": "🏨 單一飯店總房價（JR旅館 / Dormy）",
+          "opt_a": "5晚含1週六｜JR ¥79,500 (人均 NT$8,268)／Dormy ¥104,000 (NT$10,816)",
+          "opt_b": "6晚 0週六 ✅｜JR ¥80,500 (人均 NT$8,372)／Dormy ¥105,000 (NT$10,920)",
+          "opt_c": "7晚含1週六｜JR ¥105,500 (人均 NT$10,972)／Dormy ¥138,000 (NT$14,352)",
           "winner": "TIE_B",
-          "diff_note": "🔥 驚人平手！2/28–3/6 多住整整 1 晚，雙人總房價竟只多 ¥1,000（每人多 NT$104 一杯咖啡錢！）"
+          "diff_note": "B 多住 1 晚只比 A 多 NT$104；C 多住 2 晚人均多 NT$2,704"
         },
         {
-          "dimension": "💰 人均機＋酒總價（雙人房均攤）",
-          "opt_a": "JR旅館 NT$21,518 ／ Dormy Inn NT$24,066",
-          "opt_b": "JR旅館 NT$26,172 ／ Dormy Inn NT$28,720",
-          "winner": "A",
-          "diff_note": "最終總價差 NT$4,654/人（98% 來自 2/28 機票價差，住宿幾乎同價）"
+          "dimension": "💰 人均機＋酒總價 ＆ 日均有效成本",
+          "opt_a": "JR NT$20,721（日均 NT$4,144）／ Dormy NT$23,269",
+          "opt_b": "JR NT$23,009（日均 NT$3,835）／ Dormy NT$25,557",
+          "opt_c": "JR NT$23,475（日均 NT$3,354 🏆）／ Dormy NT$26,855",
+          "winner": "C",
+          "diff_note": "總額最省選 A (NT$20,721)；C 只多 NT$2,754 就多玩 2 整天，日均 CP 值稱王！"
         },
         {
           "dimension": "🗾 有效遊玩天數 × 景點開放＆潮汐",
-          "opt_a": "有效 5.0 整天｜100% 閃過 3/1 週一大塚休館；享 3/5 中潮、3/6 大潮 D1＋屋島夜景至 21:00",
-          "opt_b": "有效 6.0 整天（多玩 1 整天！）｜3/1 週一排栗林＋屋島避大塚休館、3/2 排小豆島避佛生山休館；同享 3/5–3/6 中大潮",
-          "winner": "B",
-          "diff_note": "2/28–3/6 多 1 個完整白天，步調最從容，還能多逛丸龜城或留半天純咖啡放空"
+          "opt_a": "有效 5.0 整天｜避開 3/1 休館；享 3/5–3/6 中大潮＋屋島夜景",
+          "opt_b": "有效 6.0 整天｜3/1 栗林屋島避大塚休、3/2 小豆島避佛生山休；同享中大潮",
+          "opt_c": "有效 7.0 整天｜香川＋德島市阿波舞/眉山＋3/6–3/7 大潮 Peak 全制霸！",
+          "winner": "C",
+          "diff_note": "C 慢遊餘裕最高；B 多 A 一整天亦極度 Chill"
         },
         {
-          "dimension": "🍜 美食營業時間與避公休彈性",
-          "opt_a": "週三～六已可吃遍全部名店；唯 Day 6（3/7 第1週日）須避開 5 家公休店（上原屋、綿谷、鶴丸、ぴかでり屋、寄鳥味鳥）",
-          "opt_b": "週日晚吃天勝/一鶴，週一～週六 6 個白天「0 週日公休雷區」，全部 15 家名店任意排都全開（15/15 滿分）",
+          "dimension": "🍜 美食營業時間與 3/7 第1週日避雷",
+          "opt_a": "週三～六吃遍；Day 6（3/7 第1週日）須避 5 家公休改吃バカ一代/うどん棒/umie",
+          "opt_b": "週一～週六 6 天「0 週日公休雷區」，15 家名店任意排 100% 全開！",
+          "opt_c": "跨滿 7 天 15 家名店 100% 輕鬆排入（僅 3/7 離境日排週日營業店）",
           "winner": "B",
-          "diff_note": "2/28–3/6 完全免煩惱 3/7 第 1 週日 5 家名店公休問題"
+          "diff_note": "B 與 C 皆為 15/15 滿分，B 完全零週日公休煩惱"
         },
         {
           "dimension": "⚖️ 國定假日規則 × 週一上班體力",
-          "opt_a": "✅ 100% 避開台灣 228 連假完全合規；缺點為週日 21:05 抵台隔天週一直接上班",
-          "opt_b": "⚠️ 踩台灣 228 連假；但週六 21:05 抵台，保留完整「週日 3/7 在家睡飽洗衣服收心」",
-          "winner": "TIE",
-          "diff_note": "重視規則與荷包選 A；重視多玩 1 天＋週日居家充電選 B"
+          "opt_a": "✅ 唯一 7 天內避開 228 連假合規；週日晚抵台無收心日（先在台灣放完 228）",
+          "opt_b": "⚠️ 7天內踩 228；但週六晚抵台，完整保留週日 3/7 在家睡飽收心！",
+          "opt_c": "✅ 逾 7 天不受國定假日限制（合規！）；惟連玩 8 天週日晚抵台隔天上班",
+          "winner": "B",
+          "diff_note": "合規選 A/C；最重視週日居家充電上班不累選 B！"
         }
       ],
       "decision_guide": [
-        "🏆 選「六日遊 3/2(二)–3/7(日)」如果：您希望總預算最省（兩人現省約 NT$9,300）、嚴格遵守 7 天內避開台灣 228 連假，且 5 個完整白天已足夠輕鬆玩遍東四國精華（只要 3/7 週日改吃うどんバカ一代＋うどん棒/天勝/umie 即可 0 踩雷）。",
-        "🥉 選「七日遊 2/28(日)–3/6(六)」如果：同樣只請 3 天假卻想多賺整整 1 天 Chill 慢玩（多住 1 晚飯店人均竟只多 NT$104！）、不想週日晚下飛機隔天直接上班（保留 3/7 週日在家收心），且享受美食 100% 零週日公休壓力。",
-        "💡 實戰搶票翻轉法則：同時於 Google Flights / Skyscanner / 華航官網比對「2/28 去」與「3/2 去」即時早鳥票價——若兩者機票價差大於 NT$3,500，選 3/2–3/7 最划算；若搶到早鳥讓價差縮至 NT$2,500 以內，2/28–3/6 直接升級為無敵神單！"
+        "👑 首選黑馬「八日遊 2/28(日)–3/7(日)（95分）」：Skyscanner 機票居然只要 NT$12,503（只比六日遊貴 50 元！），逾 7 天規則 100% 合規，人均機酒 NT$23,475 就能悠閒爽玩 7 個整天，日均成本 NT$3,354 全場無人能敵！",
+        "🥈 首選省錢「六日遊 3/2(二)–3/7(日)（94分）」：總預算最輕（人均機酒 NT$20,721、少花 2 天現地餐飲），唯一 7 天內避開 228 連假，還能先把台灣 228 三連假（2/27–3/1）在家休好休滿再出國！",
+        "🥉 首選養生「七日遊 2/28(日)–3/6(六)（91分）」：實查機票 NT$14,637 正式跨過神單門檻！比八日遊還便宜 NT$466、比六日遊多玩 1 整天（房費只多 NT$104），且唯一完整保留「週日 3/7 在家洗衣服睡飽收心」＋美食 0 週日公休雷區！"
       ]
     }
   }

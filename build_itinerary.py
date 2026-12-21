@@ -156,10 +156,11 @@ def generate_markdown(data: dict, matrix: list, verification: dict | None) -> st
     for r in matrix:
         h_ok = "✅" if r["avoids_tw_jp_holiday"] else "❌ 踩228"
         t_ok = "✅" if r["after_9am"] else "⚠️ 07:00"
+        price_col = f"⚡ Skyscanner ~NT${r['mid_twd']:,}" if r.get("live_skyscanner") else f"NT${r['min_twd']:,}–{r['max_twd']:,}"
         lines.append(
             f"| `{r['depart']}({r['depart_wk']})` | `{r['return']}({r['return_wk']})` | {r['days']}天{r['nights']}夜 "
             f"| {r['out_flt']} | {r['ret_flt']} | {r['pto_days']}天 | {h_ok} | {t_ok} "
-            f"| NT${r['min_twd']:,}–{r['max_twd']:,} | **NT${r['mid_twd']:,}** | {r['tag']} |"
+            f"| {price_col} | **NT${r['mid_twd']:,}** | {r['tag']} |"
         )
     lines.append("")
 
@@ -209,18 +210,20 @@ def generate_markdown(data: dict, matrix: list, verification: dict | None) -> st
     # Section 4.4: 6/7/8-Day 6-Combination Deep Comparison
     cmp = data.get("six_seven_eight_day_comparison")
     if cmp:
-        lines.append("## ⚖️ 四之二、六日遊 / 七日遊 / 八日遊 6 大指定組合深度綜合比較（機票 × 飯店 × 景點開放 × 美食營業）")
+        lines.append("## ⚖️ 四之二、六日遊 / 七日遊 / 八日遊 6 大指定組合深度綜合比較（⚡ 納入 Skyscanner 即時票價）")
         lines.append("")
-        lines.append(f"> **{cmp['subtitle']}**")
+        lines.append(f"> **{cmp['subtitle']}**  ")
+        if cmp.get("price_snapshot_note"):
+            lines.append(f"> {cmp['price_snapshot_note']}")
         lines.append("")
         lines.append("### 🔑 五大關鍵洞察")
         for ins in cmp["key_insights"]:
             lines.append(f"- {ins}")
         lines.append("")
 
-        lines.append("### 🏆 6 大指定組合總評分排行榜（滿分 100 分：機票25 / 飯店20 / 景點潮汐25 / 美食營業15 / 規則Chill 15）")
+        lines.append("### 🏆 6 大指定組合總評分排行榜（滿分 100 分：機票25 / 飯店CP值20 / 景點潮汐25 / 美食營業15 / 規則Chill 15）")
         lines.append("")
-        lines.append("| 綜合排名 | 總分 | 組合（皆僅請3天假） | 有效整日 | 華航班機與票價估 | JR克萊門特旅館<br>(雙人總房價 / 人均機+酒) | Dormy Inn<br>(人均機+酒) | 避228合規 | 週日收心 | 評分細項（機/宿/景/食/假） |")
+        lines.append("| 綜合排名 | 總分 | 組合（皆僅請3天假） | 有效整日 | ⚡ Skyscanner 實查機票 | JR克萊門特旅館<br>(雙人總房價 / 人均機+酒 / 日均) | Dormy Inn<br>(人均機+酒) | 避228合規 | 週日收心 | 評分細項（機/宿/景/食/假） |")
         lines.append("|:---:|:---:|---|:---:|---|---|---|:---:|:---:|:---:|")
         row_by_pair = {(r["depart"], r["return"]): r for r in matrix}
         for c in cmp["combinations"]:
@@ -232,10 +235,11 @@ def generate_markdown(data: dict, matrix: list, verification: dict | None) -> st
             h_ok = "✅ 避228" if mr["avoids_tw_jp_holiday"] else ("✅ 逾7天合規" if c["days"] > 7 else "❌ 踩228")
             recov = "✅ 有 (3/7)" if c["return"] <= "2027-03-06" else "— (週日返)"
             sat_tag = f"含{hc1['sat_nights']}週六" if hc1["sat_nights"] else "0週六✅"
+            per_day = round(hc1["pp_total_twd"] / c["effective_full_days"])
             lines.append(
                 f"| **#{c['rank']}** | **{c['total_score']}** | **{c['label']}** | {c['effective_full_days']:.1f}天 "
-                f"| {mr['out_flt']} / {mr['ret_flt']}<br>中位 **NT${mr['mid_twd']:,}** "
-                f"| ¥{hc1['room_jpy']:,} ({sat_tag})<br>**NT${hc1['pp_total_twd']:,}** "
+                f"| {mr['out_flt']} / {mr['ret_flt']}<br>⚡ **~NT${mr['mid_twd']:,}** "
+                f"| ¥{hc1['room_jpy']:,} ({sat_tag})<br>**NT${hc1['pp_total_twd']:,}** (`NT${per_day:,}/天`) "
                 f"| **NT${hc2['pp_total_twd']:,}** | {h_ok} | {recov} | `{bd}` |"
             )
         lines.append("")
@@ -268,11 +272,19 @@ def generate_markdown(data: dict, matrix: list, verification: dict | None) -> st
             lines.append("")
             lines.append(f"> {sd['subtitle']}")
             lines.append("")
-            lines.append(f"| 評比維度 | 🏆 {sd['option_a']['label']}（總分 93） | 🥉 {sd['option_b']['label']}（總分 83） | 勝負與關鍵差距 |")
-            lines.append("|---|---|---|---|")
-            for sr in sd["rows"]:
-                w_lbl = "🏆 3/2–3/7 勝" if sr["winner"] == "A" else ("🥉 2/28–3/6 勝" if sr["winner"] == "B" else "⚖️ 各有優勢")
-                lines.append(f"| **{sr['dimension']}** | {sr['opt_a']} | {sr['opt_b']} | **{w_lbl}**：{sr['diff_note']} |")
+            has_c = "option_c" in sd
+            if has_c:
+                lines.append(f"| 評比維度 | 🥈 {sd['option_a']['short']} | 🥉 {sd['option_b']['short']} | {sd['option_c']['short']} | 勝負與關鍵差距 |")
+                lines.append("|---|---|---|---|---|")
+                for sr in sd["rows"]:
+                    w_lbl = "🥈 3/2–3/7 勝" if sr["winner"] == "A" else ("🥉 2/28–3/6 勝" if sr["winner"] == "B" else ("👑 2/28–3/7 勝" if sr["winner"] == "C" else "⚖️ 關鍵拉鋸"))
+                    lines.append(f"| **{sr['dimension']}** | {sr['opt_a']} | {sr['opt_b']} | {sr.get('opt_c', '')} | **{w_lbl}**：{sr['diff_note']} |")
+            else:
+                lines.append(f"| 評比維度 | 🏆 {sd['option_a']['label']} | 🥉 {sd['option_b']['label']} | 勝負與關鍵差距 |")
+                lines.append("|---|---|---|---|")
+                for sr in sd["rows"]:
+                    w_lbl = "🏆 3/2–3/7 勝" if sr["winner"] == "A" else ("🥉 2/28–3/6 勝" if sr["winner"] == "B" else "⚖️ 各有優勢")
+                    lines.append(f"| **{sr['dimension']}** | {sr['opt_a']} | {sr['opt_b']} | **{w_lbl}**：{sr['diff_note']} |")
             lines.append("")
             lines.append("### 🎯 最終拍板決策公式")
             for dg in sd["decision_guide"]:
@@ -897,7 +909,7 @@ tr.row-warn {{ opacity: 0.72; }}
         <td style="font-size:0.8rem">${{esc(r.out_flt)}}<br>${{esc(r.ret_flt)}}</td>
         <td>${{r.avoids_tw_jp_holiday ? '<span class="pill pill-emerald">✅ 避228</span>' : '<span class="pill pill-rose">❌ 踩228</span>'}}
             ${{r.after_9am ? '' : '<br><span class="pill pill-amber">⚠️ 07:00</span>'}}</td>
-        <td>NT$${{fmt(r.min_twd)}}–${{fmt(r.max_twd)}}<br><strong>中位 NT$${{fmt(r.mid_twd)}}</strong></td>
+        <td>${{r.live_skyscanner ? '<span class="pill pill-accent">⚡ Skyscanner實查</span><br><strong>~NT$' + fmt(r.mid_twd) + '</strong>' : 'NT$' + fmt(r.min_twd) + '–' + fmt(r.max_twd) + '<br><strong>中位 NT$' + fmt(r.mid_twd) + '</strong>'}}</td>
         <td>¥${{fmt(hc.room_jpy)}}<br><span style="font-size:0.76rem;color:var(--muted)">約 NT$${{fmt(hc.room_twd)}} (${{hc.sat_nights ? "⚠️含" + hc.sat_nights + "週六" : "✅無週六"}})</span></td>
         <td><strong style="color:var(--primary);font-size:0.95rem">NT$${{fmt(hc.pp_total_twd)}}</strong><br><span style="font-size:0.74rem;color:var(--muted)">${{esc(r.tag)}}</span></td>
       </tr>`;
@@ -948,6 +960,7 @@ tr.row-warn {{ opacity: 0.72; }}
           ${{hc ? `<div style="text-align:right">
             <div style="font-size:0.74rem;color:var(--muted)">${{esc(selHotel.name_zh)}} 人均機＋酒</div>
             <div style="font-size:1.15rem;font-weight:800;color:var(--primary)">NT$${{fmt(hc.pp_total_twd)}}</div>
+            <div style="font-size:0.74rem;color:var(--emerald);font-weight:700">日均 NT$${{fmt(Math.round(hc.pp_total_twd / c.effective_full_days))}} / 有效天</div>
             <div style="font-size:0.74rem;color:var(--muted)">雙人房 ¥${{fmt(hc.room_jpy)}} (${{hc.sat_nights ? "⚠️含" + hc.sat_nights + "週六" : "✅0週六"}})</div>
           </div>` : ""}}
         </div>
@@ -985,23 +998,31 @@ tr.row-warn {{ opacity: 0.72; }}
       <p style="font-size:0.85rem;color:var(--muted);margin-top:0">${{esc(sd.subtitle)}}</p>
       <div class="table-wrap" style="margin-bottom:12px">
         <table>
-          <thead><tr><th>評比維度</th><th>🏆 ${{esc(sd.option_a.short)}} (93分)</th><th>🥉 ${{esc(sd.option_b.short)}} (83分)</th><th>勝負關鍵</th></tr></thead>
+          <thead><tr>
+            <th>評比維度</th>
+            <th>🥈 ${{esc(sd.option_a.short)}}</th>
+            <th>🥉 ${{esc(sd.option_b.short)}}</th>
+            ${{sd.option_c ? `<th>${{esc(sd.option_c.short)}}</th>` : ""}}
+            <th>勝負關鍵</th>
+          </tr></thead>
           <tbody>
             ${{sd.rows.map((sr) => {{
-              const wPill = sr.winner === "A" ? '<span class="pill pill-emerald">🏆 3/2–3/7 勝</span>'
-                : (sr.winner === "B" ? '<span class="pill pill-primary">🥉 2/28–3/6 勝</span>' : '<span class="pill pill-amber">⚖️ 關鍵拉鋸</span>');
+              const wPill = sr.winner === "A" ? '<span class="pill pill-emerald">🥈 3/2–3/7 勝</span>'
+                : (sr.winner === "B" ? '<span class="pill pill-primary">🥉 2/28–3/6 勝</span>'
+                : (sr.winner === "C" ? '<span class="pill pill-accent">👑 2/28–3/7 勝</span>' : '<span class="pill pill-amber">⚖️ 關鍵拉鋸</span>'));
               return `<tr>
                 <td><strong>${{esc(sr.dimension)}}</strong></td>
-                <td style="font-size:0.83rem">${{esc(sr.opt_a)}}</td>
-                <td style="font-size:0.83rem">${{esc(sr.opt_b)}}</td>
-                <td style="font-size:0.82rem">${{wPill}}<div style="margin-top:4px">${{esc(sr.diff_note)}}</div></td>
+                <td style="font-size:0.82rem">${{esc(sr.opt_a)}}</td>
+                <td style="font-size:0.82rem">${{esc(sr.opt_b)}}</td>
+                ${{sd.option_c ? `<td style="font-size:0.82rem">${{esc(sr.opt_c || "")}}</td>` : ""}}
+                <td style="font-size:0.81rem">${{wPill}}<div style="margin-top:4px">${{esc(sr.diff_note)}}</div></td>
               </tr>`;
             }}).join("")}}
           </tbody>
         </table>
       </div>
       <div class="notice-box" style="margin-bottom:0">
-        <strong>🎯 終極拍板決策公式：</strong>
+        <strong>🎯 終極拍板決策公式（⚡ 依 2026/12/21 Skyscanner 實查浮動價）：</strong>
         <ul style="margin:6px 0 0;padding-left:18px;font-size:0.84rem">
           ${{sd.decision_guide.map((g) => `<li style="margin-bottom:4px">${{esc(g)}}</li>`).join("")}}
         </ul>

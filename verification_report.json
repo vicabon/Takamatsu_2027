@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-12-21 19:05:03",
+  "verified_at": "2026-12-21 19:28:40",
   "overall_status": "PASS (6/6 層全數通過)",
   "all_passed": true,
   "layers": [
@@ -20,7 +20,7 @@
           "passed": true
         },
         {
-          "name": "PROMPT.md 存在且完整記錄歷次 Prompt (#1–#6)",
+          "name": "PROMPT.md 存在且完整記錄歷次 Prompt (#1–#7)",
           "passed": true
         },
         {
@@ -58,7 +58,7 @@
       "title": "功能驗證",
       "focus": "是否能正確觸發、呼叫工具、產生輸出與滿足規則限制",
       "standard": "核心測試案例通過率 ≥95%",
-      "result_metric": "100.0% (14/14)",
+      "result_metric": "100.0% (15/15)",
       "passed": true,
       "checks": [
         {
@@ -114,7 +114,11 @@
           "passed": true
         },
         {
-          "name": "終極二選一決選模組（3/2–3/7 六日遊 vs 2/28–3/6 七日遊）完整呈現",
+          "name": "終極決選 PK（3/2–3/7 六日 vs 2/28–3/6 七日 vs 2/28–3/7 八日黑馬）完整呈現",
+          "passed": true
+        },
+        {
+          "name": "6 組 Skyscanner 即時實查浮動票價（NT$12,453–19,629）100% 精確寫入並參與評比",
           "passed": true
         }
       ]
@@ -159,16 +163,16 @@
       "title": "穩定性與效能",
       "focus": "建置穩定性、檔案體積、零外部阻斷與行動端載入 SLA",
       "standard": "成功率 ≥98%，P95 延遲符合 SLA（HTML ≤250KB、離線秒開）",
-      "result_metric": "成功率 100.0%｜HTML 163.2 KB（4G 預估下載 261.1ms）｜JSON 解析 P95 0.79ms",
+      "result_metric": "成功率 100.0%｜HTML 165.9 KB（4G 預估下載 265.4ms）｜JSON 解析 P95 0.77ms",
       "passed": true,
       "metrics": {
         "success_rate_pct": 100.0,
-        "p95_parse_ms": 0.79,
-        "html_size_kb": 163.2,
-        "md_size_kb": 88.3,
-        "data_size_kb": 100.2,
-        "est_4g_load_ms": 261.1,
-        "audit_duration_ms": 14.03
+        "p95_parse_ms": 0.77,
+        "html_size_kb": 165.9,
+        "md_size_kb": 89.6,
+        "data_size_kb": 101.9,
+        "est_4g_load_ms": 265.4,
+        "audit_duration_ms": 14.02
       }
     },
     {
@@ -176,12 +180,12 @@
       "title": "實際成效",
       "focus": "是否實質改善旅遊決策品質、節省費用與手機行動體驗",
       "standard": "A/B 基準比較達顯著省費（≥15%）與零踩雷改善",
-      "result_metric": "對比 6天週日回省 NT$5,486/人｜對比 228 連假機票省 NT$9,350/人｜避開 7 大踩雷點",
+      "result_metric": "對比 6天週日回省 NT$4,689/人｜對比 228 連假機票省 NT$9,350/人｜避開 7 大踩雷點",
       "passed": true,
       "ab_metrics": [
         {
           "metric": "對比週日回(3/2–3/7) 機票＋免週六貴房＋華航優惠券每人現省",
-          "value": "約 NT$5,486 / 人"
+          "value": "約 NT$4,689 / 人"
         },
         {
           "metric": "對比 228 連假出發機票價差節省",
