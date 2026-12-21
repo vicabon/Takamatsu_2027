@@ -91,14 +91,28 @@ def generate_markdown(data: dict, matrix: list, verification: dict | None) -> st
     lines.append("---")
     lines.append("")
 
-    # Executive Recommendation
-    lines.append("## 🎯 核心結論與黃金推薦方案")
+    # Executive Recommendation: Top 3 Optimal Plans
+    row_by_pair_top = {(r["depart"], r["return"]): r for r in matrix}
+    top3 = meta.get("recommended_plans_top3", [])
+    lines.append("## 🎯 核心結論：最優三組黃金方案（依 2026/12/21 Skyscanner 實查票價）")
     lines.append("")
-    lines.append(f"- **🏆 主推方案**：**{rec['name']}**（`{rec['depart_date']} ({rec['depart_weekday']})` → `{rec['return_date']} ({rec['return_weekday']})`）")
-    lines.append(f"- **✈️ 華航直飛班機**：去程 `{rec['outbound_flight']}` ／ 回程 `{rec['return_flight']}`（皆 ≥ 09:00 起飛、非紅眼、A321neo）")
-    lines.append(f"- **📅 請假與假日配置**：請假 **{rec['pto_days']} 天**（{', '.join(rec['pto_dates'])}）＋ **{rec['special_holiday_used']}** ＋ 週六返台 ＋ **{rec['home_recovery_day']}**")
-    lines.append(f"- **🏨 單一飯店不換宿**：首選 **JR克萊門特旅館高松**（JR 站步行 1 分鐘＋頂樓展望大浴場）或 **Dormy Inn 高松中央公園前**（天然溫泉＋宵夜拉麵）連住 4 晚")
-    lines.append(f"- **💡 推薦核心理由**：{rec['reason_summary']}")
+    lines.append("> **共通黃金優勢**：三組皆只需請 **3 天特休（3/2 二、3/3 三、3/4 四）**＋**3/5（五）高通特殊假日**；皆搭華航 **`CI178 (14:30→17:55)`／`CI179 (18:55→21:05)`**（非紅眼、≥09:00、贈三合一免費數位券省 ¥4,500）；皆採**單一飯店連住不換宿**（JR克萊門特旅館高松／Dormy Inn）。")
+    lines.append("")
+    lines.append("| 推薦序 | 方案名稱 | 日期區間 | 有效整日 | ⚡ Skyscanner 機票 | JR 旅館人均機＋酒（日均） | Dormy Inn 人均機＋酒 | 核心定位 |")
+    lines.append("|:---:|---|---|:---:|---:|---|---:|---|")
+    for tp in top3:
+        mr = row_by_pair_top[(tp["depart_date"], tp["return_date"])]
+        hc1 = mr["hotel_costs"]["jr_clement_inn"]
+        hc2 = mr["hotel_costs"]["dormy_inn"]
+        pday = round(hc1["pp_total_twd"] / tp["effective_days"])
+        lines.append(
+            f"| **#{tp['rank']}** | **{tp['name']}** | `{tp['depart_date']}({tp['depart_weekday']})～{tp['return_date']}({tp['return_weekday']})` "
+            f"| {tp['effective_days']:.1f} 天 | **~NT${tp['live_fare_twd']:,}** | **NT${hc1['pp_total_twd']:,}**（`NT${pday:,}/天`） "
+            f"| **NT${hc2['pp_total_twd']:,}** | {tp['compliance_badge']}｜{tp['highlight_badge']} |"
+        )
+    lines.append("")
+    for tp in top3:
+        lines.append(f"- **{tp['name']}**：{tp['reason']}")
     lines.append("")
 
     # Section 1: Johari 4 Quadrants
@@ -332,25 +346,32 @@ def generate_markdown(data: dict, matrix: list, verification: dict | None) -> st
         )
     lines.append("")
 
-    # Section 7: Primary 5D4N Chill Itinerary
-    lines.append("## 🗓️ 七、主推 5 天 4 夜極致 Chill 逐日行程表（2027/3/2 二 ～ 3/6 六）")
+    # Section 7: Top 3 Complete Chill Itineraries (8D + 6D + 7D = 21 verified days)
+    lines.append("## 🗓️ 七、最優三組黃金方案完整逐日 Chill 行程表（8 日 / 6 日 / 7 日全實查零衝突）")
     lines.append("")
-    for day in data["itinerary_primary_5d4n"]:
-        lines.append(f"### Day {day['day']}｜{day['date']}（週{day['weekday']}）— {day['title']}")
-        lines.append(f"- **主軸**：{day['theme']} ｜ **Chill 指數**：{day['chill_rating']}")
-        lines.append(f"- **交通檢核**：單程最長 `{day['max_single_transit_min']} 分`（≤120 分 ✅）｜當日長途總計 `{day['total_long_transit_min']} 分`（≤240 分 ✅）")
-        lines.append(f"- **☔ 雨天／強風備案**：{day['rain_plan']}")
+    itins_top3 = data.get("itineraries_top3", {})
+    for idx_tp, tp in enumerate(meta.get("recommended_plans_top3", []), start=1):
+        code = tp["code"]
+        plan_days = itins_top3.get(code, [])
+        lines.append(f"### 7.{idx_tp} {tp['name']}（`{tp['depart_date']}({tp['depart_weekday']}) ～ {tp['return_date']}({tp['return_weekday']})`）")
+        lines.append(f"> {tp['tagline']} ｜ 航班：`{tp['outbound_flight']}` ／ `{tp['return_flight']}`")
         lines.append("")
-        lines.append("| 時間 | 行程項目 | 交通方式與時間 | 營業與規則檢核 | 悠閒玩法亮點 |")
-        lines.append("|:---:|---|---|---|---|")
-        for s in day["stops"]:
-            lines.append(
-                f"| `{s['time']}` | **[{s['name']}]({maps_url(s['maps_query'])})** | {s['transit']} | {s['open_check']} | {s['detail']} |"
-            )
-        lines.append("")
+        for day in plan_days:
+            lines.append(f"#### Day {day['day']}｜{day['date']}（週{day['weekday']}）— {day['title']}")
+            lines.append(f"- **主軸**：{day['theme']} ｜ **Chill 指數**：{day['chill_rating']}")
+            lines.append(f"- **交通檢核**：單程最長 `{day['max_single_transit_min']} 分`（≤120 分 ✅）｜當日長途總計 `{day['total_long_transit_min']} 分`（≤240 分 ✅）")
+            lines.append(f"- **☔ 雨天／強風備案**：{day['rain_plan']}")
+            lines.append("")
+            lines.append("| 時間 | 行程項目 | 交通方式與時間 | 營業與規則檢核 | 悠閒玩法亮點 |")
+            lines.append("|:---:|---|---|---|---|")
+            for s in day["stops"]:
+                lines.append(
+                    f"| `{s['time']}` | **[{s['name']}]({maps_url(s['maps_query'])})** | {s['transit']} | {s['open_check']} | {s['detail']} |"
+                )
+            lines.append("")
 
     # Alternative Plans
-    lines.append("### 7.6 彈性天數備案（6 天 5 夜延伸版 ＆ 4 天 3 夜極省版）")
+    lines.append("### 7.4 精簡備用方案（5 天 4 夜 ＆ 4 天 3 夜快閃參考）")
     lines.append("")
     for alt in data["alternative_plans"]:
         lines.append(f"#### {alt['name']}")
@@ -568,6 +589,45 @@ a:hover {{ text-decoration: underline; }}
   display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 10px; margin-top: 14px;
 }}
+.top3-grid {{
+  display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px;
+}}
+@media (min-width: 820px) {{
+  .top3-grid {{ grid-template-columns: repeat(3, 1fr); }}
+}}
+.top3-card {{
+  background: rgba(255,255,255,0.14); backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(255,255,255,0.28); border-radius: 14px;
+  padding: 14px; color: #fff; display: flex; flex-direction: column; justify-content: space-between;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}}
+.top3-card.selected {{
+  background: rgba(255,255,255,0.24); border-color: #fde68a;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+}}
+.top3-cta {{
+  margin-top: 10px; width: 100%; min-height: 40px; border-radius: 10px;
+  border: none; background: #fff; color: #0f4c5c; font-weight: 800;
+  font-size: 0.85rem; cursor: pointer;
+}}
+.top3-cta:active {{ transform: scale(0.98); }}
+.plan-switcher {{
+  display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 14px;
+}}
+@media (min-width: 680px) {{
+  .plan-switcher {{ grid-template-columns: repeat(3, 1fr); }}
+}}
+.plan-sw-btn {{
+  min-height: 48px; padding: 10px 12px; border-radius: 12px;
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-weight: 800; font-size: 0.88rem; cursor: pointer;
+  text-align: left; display: flex; flex-direction: column; gap: 2px;
+}}
+.plan-sw-btn span.sub {{ font-size: 0.74rem; font-weight: 600; color: var(--muted); }}
+.plan-sw-btn.active {{
+  background: var(--primary); color: #fff; border-color: var(--primary);
+}}
+.plan-sw-btn.active span.sub {{ color: rgba(255,255,255,0.88); }}
 .hero-stat {{
   background: rgba(255,255,255,0.14); backdrop-filter: blur(6px);
   border-radius: 12px; padding: 10px 12px;
@@ -775,6 +835,7 @@ tr.row-warn {{ opacity: 0.72; }}
   let matrixFilter = "all";
   let cmpGroupFilter = "all";
   let selectedHotelId = D.meta.recommended_plan.recommended_hotel_id;
+  let activePlanCode = "8D_0228_0307";
   let activeDay = 1;
   let foodFilter = "all";
   let pax = 2;
@@ -795,15 +856,38 @@ tr.row-warn {{ opacity: 0.72; }}
   }}
 
   function renderOverview() {{
-    const rec = D.meta.recommended_plan;
+    const top3 = D.meta.recommended_plans_top3 || [];
+    const curPlan = top3.find((p) => p.code === activePlanCode) || top3[0];
     const w = D.meta.weather_climate;
-    const planRow = MATRIX.find((r) => r.depart === rec.depart_date && r.return === rec.return_date);
-    const ppEst = planRow ? planRow.hotel_costs[rec.recommended_hotel_id].pp_total_twd : 16700;
+    const matrixMap = Object.fromEntries(MATRIX.map((r) => [r.depart + "_" + r.return, r]));
+
+    const top3CardsHtml = top3.map((tp) => {{
+      const mr = matrixMap[tp.depart_date + "_" + tp.return_date];
+      const hc = mr ? mr.hotel_costs[D.meta.recommended_plan.recommended_hotel_id] : null;
+      const pp = hc ? hc.pp_total_twd : 0;
+      const pday = pp ? Math.round(pp / tp.effective_days) : 0;
+      const isSel = tp.code === activePlanCode;
+      return `<div class="top3-card ${{isSel ? "selected" : ""}}" data-hero-plan="${{esc(tp.code)}}">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+            <span style="background:rgba(0,0,0,0.22);padding:2px 9px;border-radius:999px;font-size:0.74rem;font-weight:800">${{esc(tp.compliance_badge)}}</span>
+            <span style="font-size:0.75rem;font-weight:700;color:#fde68a">${{esc(tp.highlight_badge)}}</span>
+          </div>
+          <div style="font-weight:800;font-size:1.02rem;line-height:1.35">${{esc(tp.name)}}</div>
+          <div style="font-size:0.8rem;opacity:0.92;margin:6px 0">
+            ✈️ Skyscanner <strong>~NT$${{fmt(tp.live_fare_twd)}}</strong> · 有效 <strong>${{tp.effective_days}} 天</strong><br>
+            💰 JR旅館人均機酒 <strong>NT$${{fmt(pp)}}</strong>（日均 NT$${{fmt(pday)}}）
+          </div>
+          <div style="font-size:0.78rem;opacity:0.88">${{esc(tp.reason)}}</div>
+        </div>
+        <button type="button" class="top3-cta" data-goto-plan="${{esc(tp.code)}}">🗓️ 查看此方案 ${{tp.days}} 天每日行程 →</button>
+      </div>`;
+    }}).join("");
 
     const calHtml = D.calendar_days.map((d) => {{
       let cls = "cal-box";
       if (d.qcom_holiday) cls += " cal-qcom";
-      else if (d.date >= rec.depart_date && d.date <= rec.return_date) cls += " cal-rec";
+      else if (curPlan && d.date >= curPlan.depart_date && d.date <= curPlan.return_date) cls += " cal-rec";
       else if (d.price_tier === "peak" || d.price_tier === "high") cls += " cal-peak";
       return `<div class="${{cls}}">
         <div style="font-weight:800">${{esc(d.date.slice(5))}} (週${{esc(d.weekday)}})</div>
@@ -833,25 +917,20 @@ tr.row-warn {{ opacity: 0.72; }}
 
     document.getElementById("panel-overview").innerHTML = `
       <div class="card hero-card">
-        <span class="hero-badge">🏆 AI 六層驗證通過・華航直飛最便宜 × 不換宿 × 極致 Chill</span>
-        <h2>${{esc(rec.name)}}</h2>
-        <p style="margin:0;opacity:0.95;font-size:0.93rem">${{esc(rec.reason_summary)}}</p>
-        <div class="hero-grid">
-          <div class="hero-stat"><div class="lbl">✈️ 華航直飛（非紅眼）</div><div class="val">CI178 14:30 / CI179 18:55</div></div>
-          <div class="hero-stat"><div class="lbl">💰 雙人機＋酒人均估</div><div class="val">約 NT$${{fmt(ppEst)}} / 人</div></div>
-          <div class="hero-stat"><div class="lbl">📅 請假 / 特殊假</div><div class="val">請 3 天＋3/5 高通假</div></div>
-          <div class="hero-stat"><div class="lbl">🎁 華航免費數位券</div><div class="val">現省 ¥4,500（免巴士＆船票）</div></div>
-        </div>
+        <span class="hero-badge">🏆 AI 六層驗證全過・Skyscanner 實價大洗牌 × 最優三組黃金方案</span>
+        <h2>最優三組黃金行程（皆僅請 3 天假＋3/5 高通假＋單一飯店不換宿）</h2>
+        <p style="margin:0;opacity:0.93;font-size:0.88rem">全數搭乘華航直飛 <strong>CI178 (14:30→17:55) / CI179 (18:55→21:05)</strong>（≥09:00 非紅眼＋免費三合一數位券現省 ¥4,500）。點選下方任一方案即可切換行事曆標示或直達該組每日行程：</p>
+        <div class="top3-grid">${{top3CardsHtml}}</div>
       </div>
 
       <div class="alert-box">
-        <strong>🚨 2027 實查兩大關鍵休館避雷（已完全排除於行程外）：</strong>
+        <strong>🚨 2027 實查兩大關鍵休館避雷（三組行程皆已完全排除）：</strong>
         ① <strong>直島「地中美術館」</strong> 2027/1/12–3/19 大型維護全面休館（3/20 重開）；
-        ② <strong>丸龜「豬熊弦一郎現代美術館 MIMOCA」</strong> 2026/6/29–2027/3/31 改修休館！本規劃改以「免費渡輪小豆島＋德島大塚國際美術館＋栗林公園賞梅＋佛生山溫泉」完美取代。
+        ② <strong>丸龜「豬熊弦一郎現代美術館 MIMOCA」</strong> 2026/6/29–2027/3/31 改修休館！此外，<strong>3/7 為 3 月第 1 個週日</strong>（5 家美食公休），三組行程均已精準錯開。
       </div>
 
       <div class="card">
-        <h3 class="section-title">📅 2027/2/27–3/7 九日行事曆（假日 × 班表 × 潮汐）</h3>
+        <h3 class="section-title">📅 2027/2/27–3/7 九日行事曆（目前標示：${{esc(curPlan ? curPlan.short_tab : "")}}）</h3>
         <div class="cal-strip">${{calHtml}}</div>
       </div>
 
@@ -878,6 +957,23 @@ tr.row-warn {{ opacity: 0.72; }}
         <div class="grid-4">${{johariHtml}}</div>
       </div>
     `;
+
+    document.querySelectorAll("[data-hero-plan]").forEach((card) => card.addEventListener("click", (e) => {{
+      if (e.target.closest("[data-goto-plan]")) return;
+      activePlanCode = card.dataset.heroPlan;
+      activeDay = 1;
+      renderOverview();
+      renderPricing();
+      renderItinerary();
+    }}));
+    document.querySelectorAll("[data-goto-plan]").forEach((btn) => btn.addEventListener("click", () => {{
+      activePlanCode = btn.dataset.gotoPlan;
+      activeDay = 1;
+      renderOverview();
+      renderPricing();
+      renderItinerary();
+      setTab("itinerary");
+    }}));
   }}
 
   function renderPricing() {{
@@ -892,9 +988,11 @@ tr.row-warn {{ opacity: 0.72; }}
       return true;
     }});
 
-    const bestRow = MATRIX.find((r) => r.depart === "2027-03-02" && r.return === "2027-03-06");
+    const top3 = D.meta.recommended_plans_top3 || [];
+    const calcPlan = top3.find((p) => p.code === activePlanCode) || top3[0];
+    const bestRow = MATRIX.find((r) => r.depart === calcPlan.depart_date && r.return === calcPlan.return_date);
     const bestHotelObj = bestRow.hotel_costs[selHotel.id];
-    const localSpendPpTwd = Math.round(28000 * FX); // Food + local transit + tickets (excl. free CI coupons)
+    const localSpendPpTwd = Math.round((calcPlan.effective_days * 6500) * FX);
     const flightCost = bestRow.mid_twd * pax;
     const hotelCostTwd = bestHotelObj.room_twd;
     const grandTotal = flightCost + hotelCostTwd + localSpendPpTwd * pax;
@@ -1083,7 +1181,10 @@ tr.row-warn {{ opacity: 0.72; }}
       </div>
 
       <div class="card">
-        <h3 class="section-title">🧮 主推 5 天 4 夜（3/2–3/6）互動總預算試算</h3>
+        <h3 class="section-title">🧮 最優三組黃金方案互動總預算試算（目前：${{esc(calcPlan.short_tab)}}）</h3>
+        <div class="filter-row">
+          ${{top3.map((tp) => `<button type="button" class="chip ${{tp.code===activePlanCode?"active":""}}" data-calc-plan="${{esc(tp.code)}}">${{esc(tp.short_tab)}}</button>`).join("")}}
+        </div>
         <div class="filter-row">
           <button type="button" class="chip ${{pax===1?"active":""}}" data-pax="1">👤 1 人獨旅試算</button>
           <button type="button" class="chip ${{pax===2?"active":""}}" data-pax="2">👥 2 人同行試算（雙人房分攤）</button>
@@ -1092,9 +1193,9 @@ tr.row-warn {{ opacity: 0.72; }}
           </select>
         </div>
         <div class="hero-grid" style="margin-top:8px">
-          <div class="cal-box"><div style="font-size:0.75rem;color:var(--muted)">華航直飛機票 (${{pax}}人)</div><div style="font-weight:800;font-size:1.05rem">NT$${{fmt(flightCost)}}</div></div>
-          <div class="cal-box"><div style="font-size:0.75rem;color:var(--muted)">${{esc(selHotel.name_zh)}} 4晚</div><div style="font-weight:800;font-size:1.05rem">NT$${{fmt(hotelCostTwd)}} <span style="font-size:0.75rem">(¥${{fmt(bestHotelObj.room_jpy)}})</span></div></div>
-          <div class="cal-box"><div style="font-size:0.75rem;color:var(--muted)">當地餐飲門票交通 (扣華航券)</div><div style="font-weight:800;font-size:1.05rem">NT$${{fmt(localSpendPpTwd * pax)}}</div></div>
+          <div class="cal-box"><div style="font-size:0.75rem;color:var(--muted)">Skyscanner 實查機票 (${{pax}}人)</div><div style="font-weight:800;font-size:1.05rem">NT$${{fmt(flightCost)}}</div></div>
+          <div class="cal-box"><div style="font-size:0.75rem;color:var(--muted)">${{esc(selHotel.name_zh)}} ${{calcPlan.nights}}晚</div><div style="font-weight:800;font-size:1.05rem">NT$${{fmt(hotelCostTwd)}} <span style="font-size:0.75rem">(¥${{fmt(bestHotelObj.room_jpy)}})</span></div></div>
+          <div class="cal-box"><div style="font-size:0.75rem;color:var(--muted)">現地餐飲門票交通 (${{calcPlan.effective_days}}天扣華航券)</div><div style="font-weight:800;font-size:1.05rem">NT$${{fmt(localSpendPpTwd * pax)}}</div></div>
           <div class="cal-box cal-rec"><div style="font-size:0.75rem">預估總花費（人均 NT$${{fmt(Math.round(grandTotal/pax))}}）</div><div style="font-weight:800;font-size:1.1rem;color:var(--emerald)">NT$${{fmt(grandTotal)}}</div></div>
         </div>
       </div>
@@ -1133,6 +1234,7 @@ tr.row-warn {{ opacity: 0.72; }}
 
     document.querySelectorAll("[data-mf]").forEach((b) => b.addEventListener("click", () => {{ matrixFilter = b.dataset.mf; renderPricing(); }}));
     document.querySelectorAll("[data-cg]").forEach((b) => b.addEventListener("click", () => {{ cmpGroupFilter = b.dataset.cg; renderPricing(); }}));
+    document.querySelectorAll("[data-calc-plan]").forEach((b) => b.addEventListener("click", () => {{ activePlanCode = b.dataset.calcPlan; activeDay = 1; renderOverview(); renderPricing(); renderItinerary(); }}));
     document.querySelectorAll("[data-pax]").forEach((b) => b.addEventListener("click", () => {{ pax = Number(b.dataset.pax); renderPricing(); }}));
     const selEl = document.getElementById("hotelSelectTop");
     if (selEl) selEl.addEventListener("change", (e) => {{ selectedHotelId = e.target.value; renderPricing(); }});
@@ -1141,8 +1243,19 @@ tr.row-warn {{ opacity: 0.72; }}
   }}
 
   function renderItinerary() {{
-    const days = D.itinerary_primary_5d4n;
+    const top3 = D.meta.recommended_plans_top3 || [];
+    const curPlan = top3.find((p) => p.code === activePlanCode) || top3[0];
+    const days = (D.itineraries_top3 && D.itineraries_top3[curPlan.code]) ? D.itineraries_top3[curPlan.code] : D.itinerary_primary_5d4n;
+    if (activeDay > days.length) activeDay = 1;
     const cur = days.find((d) => d.day === activeDay) || days[0];
+
+    const planSwitcherHtml = top3.map((tp) => `
+      <button type="button" class="plan-sw-btn ${{tp.code===curPlan.code?"active":""}}" data-itin-plan="${{esc(tp.code)}}">
+        <span>${{esc(tp.short_tab)}}（${{tp.days}}天${{tp.nights}}夜）</span>
+        <span class="sub">${{esc(tp.highlight_badge)}} · ${{esc(tp.compliance_badge)}}</span>
+      </button>
+    `).join("");
+
     const pills = days.map((d) => `<button type="button" class="day-pill ${{d.day===activeDay?"active":""}}" data-day="${{d.day}}">Day ${{d.day}} · ${{esc(d.date.slice(5))}}(${{esc(d.weekday)}})</button>`).join("");
 
     const stopsHtml = cur.stops.map((s) => `
@@ -1165,12 +1278,20 @@ tr.row-warn {{ opacity: 0.72; }}
         <h4 style="margin:0 0 6px;font-size:1rem">${{esc(a.name)}}</h4>
         <div style="font-size:0.84rem;margin-bottom:4px"><strong>✈️ 機票：</strong>${{esc(a.flight_est_twd)}}</div>
         <div style="font-size:0.84rem;margin-bottom:4px"><strong>🏨 住宿差：</strong>${{esc(a.hotel_delta)}}</div>
-        <div style="font-size:0.84rem;margin-bottom:6px;color:var(--accent)"><strong>💰 總價差：</strong>${{esc(a.total_delta_per_person)}}</div>
+        <div style="font-size:0.84rem;margin-bottom:6px;color:var(--accent)"><strong>💰 說明：</strong>${{esc(a.total_delta_per_person)}}</div>
         <div style="font-size:0.86rem;color:var(--muted)">${{esc(a.added_day_plan)}}</div>
       </div>
     `).join("");
 
     document.getElementById("panel-itinerary").innerHTML = `
+      <div class="card" style="padding:14px">
+        <h3 class="section-title" style="margin-bottom:10px">🏆 切換最優三組行程（8 日 / 6 日 / 7 日全零衝突）</h3>
+        <div class="plan-switcher">${{planSwitcherHtml}}</div>
+        <div style="font-size:0.84rem;color:var(--muted)">
+          <strong>目前方案：</strong>${{esc(curPlan.name)}} ｜ ✈️ Skyscanner ~NT$${{fmt(curPlan.live_fare_twd)}} ｜ ${{esc(curPlan.tagline)}}
+        </div>
+      </div>
+
       <div class="day-pills">${{pills}}</div>
       <div class="card">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
@@ -1187,10 +1308,17 @@ tr.row-warn {{ opacity: 0.72; }}
       </div>
 
       <div class="card">
-        <h3 class="section-title">🔀 彈性天數備案（6 天延伸版 ＆ 4 天極省版）</h3>
+        <h3 class="section-title">⚡ 精簡天數備用方案（5 天 4 夜 ＆ 4 天 3 夜參考）</h3>
         <div class="grid-2">${{altsHtml}}</div>
       </div>
     `;
+    document.querySelectorAll("[data-itin-plan]").forEach((b) => b.addEventListener("click", () => {{
+      activePlanCode = b.dataset.itinPlan;
+      activeDay = 1;
+      renderOverview();
+      renderPricing();
+      renderItinerary();
+    }}));
     document.querySelectorAll("[data-day]").forEach((b) => b.addEventListener("click", () => {{ activeDay = Number(b.dataset.day); renderItinerary(); }}));
   }}
 

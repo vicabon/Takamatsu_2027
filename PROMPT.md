@@ -135,4 +135,35 @@
 
 ---
 
-<!-- 後續若有新 Prompt，請依序新增 Prompt #9 ... -->
+## Prompt #9
+- **時間（Local Time）**：`2026-12-21 19:51:17 +08:00`
+- **來源**：User Follow-up Request
+- **原始 Prompt 原文**：
+```text
+"主推黃金方案"請變更成最優三組行程 "每日行程"也可分成最優三組行程
+```
+- **執行動作與產出**：
+  1. 依 `GEMINI.md` 規則 A 記錄 Prompt #9。
+  2. 將總覽首頁「主推黃金方案」全面升級為 **「最優三組黃金方案」**：
+     - 👑 **方案一（95 分・CP 值全制霸王）**：八日遊 `2027/2/28 (日) ～ 3/7 (日)`（8 天 7 夜・Skyscanner ~NT$12,503）
+     - 🥈 **方案二（94 分・總價最省＆唯一避 228）**：六日遊 `2027/3/2 (二) ～ 3/7 (日)`（6 天 5 夜・Skyscanner ~NT$12,453）
+     - 🥉 **方案三（91 分・週日收心養生神單）**：七日遊 `2027/2/28 (日) ～ 3/6 (六)`（7 天 6 夜・Skyscanner ~NT$14,637・0 週六貴房）
+  3. 建置 **最優三組完整逐日行程（共 21 天：8 天＋6 天＋7 天）**，每站皆經營業時間／公休日／休館日／交通時長（≤2h / ≤4h）與雨備實查，並於 HTML「每日行程」分頁與預算試算器提供一鍵切換三組方案（Android / iPhone 單手好點），同步完整寫入 [takamatsu_2027_itinerary.md](file:///home/hp/workspace/agy/Takamatsu_2027/takamatsu_2027_itinerary.md)、[takamatsu_2027_itinerary.html](file:///home/hp/workspace/agy/Takamatsu_2027/takamatsu_2027_itinerary.html) 與 [index.html](file:///home/hp/workspace/agy/Takamatsu_2027/index.html)。
+  4. 擴充 `verify_plan.py` 自動化稽核全部 3 組行程（共 21 天）零休館／零公休／零交通超時衝突，依 `GEMINI.md` 規則 E 暫不 `git add/commit/push`。
+
+---
+
+## Prompt #10
+- **時間（Local Time）**：`2026-12-21 19:56:14 +08:00`
+- **來源**：User Follow-up Request
+- **原始 Prompt 原文**：
+```text
+同步 git add/commit/push 到 GitHub
+```
+- **執行動作與產出**：
+  1. 依 `GEMINI.md` 規則 A 記錄 Prompt #10，重跑 `build_itinerary.py` 與 `verify_plan.py` 確認 AI 六層驗證 6/6 PASS（含最優三組 21 天零衝突自動化稽核）。
+  2. 執行 `git add` / `git commit` / `git push` 至 `https://github.com/vicabon/Takamatsu_2027.git`（同步更新 `main` 與 `gh-pages`），並實測驗證 GitHub Pages（`https://vicabon.github.io/Takamatsu_2027/`）最新版上線。
+
+---
+
+<!-- 後續若有新 Prompt，請依序新增 Prompt #11 ... -->

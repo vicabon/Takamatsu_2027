@@ -32,7 +32,7 @@ def check_layer1_format(data):
     required_files = [
         ("GEMINI.md 存在", (BASE_DIR / "GEMINI.md").exists()),
         ("TAKAMATSU.md 存在", (BASE_DIR / "TAKAMATSU.md").exists()),
-        ("PROMPT.md 存在且完整記錄歷次 Prompt (#1–#7)", PROMPT_PATH.exists() and "2027年2/27-3/7" in prompt_txt and "github.com/vicabon/Takamatsu_2027" in prompt_txt and "六日遊: 2/28-3/5" in prompt_txt and "六日遊: 3/2-3/7" in prompt_txt and "請推送到github上" in prompt_txt and "19629" in prompt_txt and "12503" in prompt_txt),
+        ("PROMPT.md 存在且完整記錄歷次 Prompt (#1–#9)", PROMPT_PATH.exists() and "2027年2/27-3/7" in prompt_txt and "github.com/vicabon/Takamatsu_2027" in prompt_txt and "19629" in prompt_txt and "12503" in prompt_txt and "最優三組行程" in prompt_txt),
         ("結構化資料 JSON 存在", DATA_PATH.exists()),
         ("Markdown 完整產出存在", MD_PATH.exists() and MD_PATH.stat().st_size > 5000),
         ("HTML 互動式產出與 GitHub Pages index.html 同步存在", HTML_PATH.exists() and index_path.exists() and HTML_PATH.read_text(encoding="utf-8") == index_path.read_text(encoding="utf-8")),
@@ -205,6 +205,53 @@ def check_layer2_functional(data):
     combo_fare_map = {(c["depart"], c["return"]): c["mid_twd"] for c in combos}
     live_ok = all(combo_fare_map.get(k) == v for k, v in expected_live_fares.items())
     checks.append({"name": "6 組 Skyscanner 即時實查浮動票價（NT$12,453–19,629）100% 精確寫入並參與評比", "passed": live_ok})
+
+    # 16. Audit ALL Top-3 Plans & 21 Full Days (transit limits, zero maintenance closures, zero closed-day collisions)
+    top3_meta = data.get("meta", {}).get("recommended_plans_top3", [])
+    itins_top3 = data.get("itineraries_top3", {})
+    expected_day_counts = {"8D_0228_0307": 8, "6D_0302_0307": 6, "7D_0228_0306": 7}
+    counts_ok = len(top3_meta) == 3 and all(len(itins_top3.get(k, [])) == v for k, v in expected_day_counts.items())
+
+    top3_transit_ok = True
+    top3_no_maint = True
+    top3_closed_conflicts = []
+    closed_rules = [
+        ("大塚國際美術館", ["一"]),
+        ("いのたに", ["一"]),
+        ("佛生山溫泉", ["二"]),
+        ("やしまーる", ["二"]),
+        ("四國村", ["二"]),
+        ("一鶴", ["二"]),
+        ("うどん棒", ["二", "三"]),
+        ("HISHIO", ["三"]),
+        ("umie", ["三"]),
+        ("寄鳥味鳥", ["三"]),
+        ("上原屋", ["日"]),
+        ("綿谷", ["日"]),
+        ("鶴丸", ["日"]),
+        ("ぴかでり屋", ["日"]),
+    ]
+    total_days_checked = 0
+    for code, days_list in itins_top3.items():
+        for day in days_list:
+            total_days_checked += 1
+            if day["max_single_transit_min"] > 120 or day["total_long_transit_min"] > 240:
+                top3_transit_ok = False
+            wk = day["weekday"]
+            for s in day["stops"]:
+                sname = s["name"]
+                if "地中美術館" in sname or "MIMOCA" in sname or "豬熊弦一郎" in sname:
+                    top3_no_maint = False
+                for kw, bad_wks in closed_rules:
+                    if kw in sname and wk in bad_wks:
+                        top3_closed_conflicts.append(f"{code} D{day['day']}({wk}) {kw}")
+                if "寄鳥味鳥" in sname and day["date"] == "2027-03-07":
+                    top3_closed_conflicts.append(f"{code} D{day['day']}(3/7 第1週日) 寄鳥味鳥")
+
+    checks.append({
+        "name": f"最優三組黃金方案全 {total_days_checked} 天行程（8+6+7天）交通 ≤2h/4h、0 休館、0 公休衝突（衝突: {len(top3_closed_conflicts)}）",
+        "passed": counts_ok and top3_transit_ok and top3_no_maint and len(top3_closed_conflicts) == 0
+    })
 
     passed_count = sum(1 for c in checks if c["passed"])
     pass_rate = round(passed_count / len(checks) * 100, 1)

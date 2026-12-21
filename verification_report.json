@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-12-21 19:28:40",
+  "verified_at": "2026-12-21 19:56:36",
   "overall_status": "PASS (6/6 層全數通過)",
   "all_passed": true,
   "layers": [
@@ -20,7 +20,7 @@
           "passed": true
         },
         {
-          "name": "PROMPT.md 存在且完整記錄歷次 Prompt (#1–#7)",
+          "name": "PROMPT.md 存在且完整記錄歷次 Prompt (#1–#9)",
           "passed": true
         },
         {
@@ -58,7 +58,7 @@
       "title": "功能驗證",
       "focus": "是否能正確觸發、呼叫工具、產生輸出與滿足規則限制",
       "standard": "核心測試案例通過率 ≥95%",
-      "result_metric": "100.0% (15/15)",
+      "result_metric": "100.0% (16/16)",
       "passed": true,
       "checks": [
         {
@@ -120,6 +120,10 @@
         {
           "name": "6 組 Skyscanner 即時實查浮動票價（NT$12,453–19,629）100% 精確寫入並參與評比",
           "passed": true
+        },
+        {
+          "name": "最優三組黃金方案全 21 天行程（8+6+7天）交通 ≤2h/4h、0 休館、0 公休衝突（衝突: 0）",
+          "passed": true
         }
       ]
     },
@@ -163,16 +167,16 @@
       "title": "穩定性與效能",
       "focus": "建置穩定性、檔案體積、零外部阻斷與行動端載入 SLA",
       "standard": "成功率 ≥98%，P95 延遲符合 SLA（HTML ≤250KB、離線秒開）",
-      "result_metric": "成功率 100.0%｜HTML 165.9 KB（4G 預估下載 265.4ms）｜JSON 解析 P95 0.77ms",
+      "result_metric": "成功率 100.0%｜HTML 216.6 KB（4G 預估下載 346.6ms）｜JSON 解析 P95 1.23ms",
       "passed": true,
       "metrics": {
         "success_rate_pct": 100.0,
-        "p95_parse_ms": 0.77,
-        "html_size_kb": 165.9,
-        "md_size_kb": 89.6,
-        "data_size_kb": 101.9,
-        "est_4g_load_ms": 265.4,
-        "audit_duration_ms": 14.02
+        "p95_parse_ms": 1.23,
+        "html_size_kb": 216.6,
+        "md_size_kb": 119.4,
+        "data_size_kb": 167.8,
+        "est_4g_load_ms": 346.6,
+        "audit_duration_ms": 23.07
       }
     },
     {
